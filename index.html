@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>캐릭터 향수 노트 추천</title>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#faf7f4;--card:#fff;--text:#2a2326;--sub:#7a6f74;--line:#e8dfe0;--chip:#f1eaec;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#171316;--card:#221c20;--text:#f4ecee;--sub:#a99da3;--line:#382f34;--chip:#2e262b}}
+:root[data-theme="dark"]{--bg:#171316;--card:#221c20;--text:#f4ecee;--sub:#a99da3;--line:#382f34;--chip:#2e262b}
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--text);font-family:"Pretendard","Apple SD Gothic Neo","Noto Sans KR",sans-serif;line-height:1.6}
+main{max-width:560px;margin:0 auto;padding:28px 18px 48px}
+h1{font-size:24px;margin:0 0 4px}
+.lead{color:var(--sub);margin:0 0 22px;font-size:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;margin-bottom:16px}
+label.t{display:block;font-weight:600;font-size:14px;margin-bottom:8px}
+input[type=text]{width:100%;padding:11px 13px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--text);font-size:15px;font-family:inherit}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:1px solid var(--line);background:var(--chip);color:var(--text);padding:7px 13px;border-radius:999px;font-size:14px;cursor:pointer;font-family:inherit}
+.chip[aria-pressed=true]{background:var(--ui,#c0527a);border-color:var(--ui,#c0527a);color:#fff}
+.hint{font-size:12px;color:var(--sub);margin-top:6px}
+.colorrow{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+input[type=color]{width:52px;height:44px;border:none;background:none;padding:0;cursor:pointer}
+.sw{width:30px;height:30px;border-radius:50%;border:2px solid var(--card);box-shadow:0 0 0 1px var(--line);cursor:pointer;padding:0}
+.go{width:100%;padding:14px;border:none;border-radius:14px;background:var(--ui,#c0527a);color:#fff;font-size:16px;font-weight:700;cursor:pointer;font-family:inherit}
+.go.sec{background:var(--chip);color:var(--text);margin-top:10px}
+#result{display:none;margin-top:22px}
+
+/* result card: always dark, tinted by theme color */
+#cardwrap{padding:0}
+#pcard{background:var(--cbg);border-top:3px solid var(--acc);border-radius:10px;padding:26px 20px 24px;color:#d9d0d0;border-left:1px solid var(--cln);border-right:1px solid var(--cln);border-bottom:1px solid var(--cln)}
+.tag{display:inline-block;font-family:"Cinzel",Georgia,serif;letter-spacing:.18em;font-size:11px;color:var(--acc);border:1px solid var(--cln);background:var(--cchip);padding:6px 10px;margin-bottom:18px}
+.eyebrow{font-family:"Cinzel",Georgia,serif;letter-spacing:.2em;font-size:9px;color:#8d8386;text-align:center;margin:0 0 18px;text-transform:uppercase}
+.ttl{font-family:"Cinzel",Georgia,serif;font-weight:700;font-size:26px;line-height:1.2;color:#fff;text-transform:uppercase;letter-spacing:.02em;margin:0 0 8px;word-break:keep-all}
+.sub{font-size:13px;color:#9b9193;margin:0 0 20px}
+.flacon{display:flex;gap:16px;align-items:center;background:var(--cin);border:1px solid var(--cln);padding:16px;margin-bottom:16px}
+.flacon svg{flex:0 0 78px;width:78px;height:auto}
+.flacon h4{margin:0 0 4px;font-size:14px;color:#fff}
+.flacon p{margin:0;font-size:12px;line-height:1.65;color:#a39a9c}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:20px}
+.tags span{background:var(--cchip);color:#cfc6c8;font-size:11px;padding:6px 10px;border-radius:3px}
+.ly{border-left:2px solid var(--acc2);padding:2px 0 2px 14px;margin-bottom:18px}
+.ly:last-child{margin-bottom:0}
+.lh{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-bottom:8px}
+.ln{font-family:"Cinzel",Georgia,serif;letter-spacing:.2em;font-size:11px;color:#8d8386;white-space:nowrap}
+.lv{font-size:15px;font-weight:700;color:#fff;text-align:right}
+.lr{margin:0;font-size:12.5px;line-height:1.75;color:#b3a9ab}
+.lr b{color:#e9e1e2}
+.again{margin-top:14px}
+</style>
+</head>
+<body>
+<main>
+<h1>🌸 캐릭터 향수 노트 추천</h1>
+<p class="lead">캐릭터 설정이랑 테마색만 넣으면, 어울리는 향 노트를 카드로 뽑아줘요.</p>
+
+<div class="card">
+<label class="t" for="nm">캐릭터 이름 (선택)</label>
+<input type="text" id="nm" placeholder="예: 세아" maxlength="12">
+</div>
+
+<div class="card">
+<label class="t">성격 키워드 (최대 4개)</label>
+<div class="chips" id="traits"></div>
+<div class="hint" id="cnt">0 / 4 선택</div>
+</div>
+
+<div class="card">
+<label class="t">테마색</label>
+<div class="colorrow">
+<input type="color" id="col" value="#c0527a" aria-label="테마색 선택">
+<div class="chips" id="presets"></div>
+</div>
+</div>
+
+<button class="go" id="go">향 노트 뽑기</button>
+
+<div id="result">
+<div id="pcard">
+<div class="eyebrow" id="eb"></div>
+<div class="tag" id="tag"></div>
+<h2 class="ttl" id="ttl"></h2>
+<p class="sub" id="sub"></p>
+<div class="flacon"><div id="bottle"></div><div><h4>Flacon Design (보틀 디자인)</h4><p id="fd"></p></div></div>
+<div class="tags" id="tags"></div>
+<div id="layers"></div>
+</div>
+<button class="go" id="save" style="display:none;margin-top:14px">이미지로 저장</button>
+<button class="go sec again" id="again">다시 뽑기</button>
+<div class="hint" id="msg"></div>
+</div>
+</main>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<script>
+var TRAITS=["다정한","차가운","장난기 많은","도도한","순수한","신비로운","열정적인","차분한","자유로운","우아한","강인한","몽환적인","관능적인","쾌활한","섬세한","대담한","청량한","쓸쓸한","능청스러운","고독한","따뜻한","영리한","천진한","고요한"];
+var TE={"다정한":"Tender","차가운":"Cool","장난기 많은":"Playful","도도한":"Haughty","순수한":"Pure","신비로운":"Mystic","열정적인":"Fervent","차분한":"Calm","자유로운":"Free","우아한":"Elegant","강인한":"Fierce","몽환적인":"Dreamy","관능적인":"Sensual","쾌활한":"Bright","섬세한":"Delicate","대담한":"Bold","청량한":"Crisp","쓸쓸한":"Wistful","능청스러운":"Sly","고독한":"Solitary","따뜻한":"Warm","영리한":"Clever","천진한":"Innocent","고요한":"Serene"};
+var SUF={"다정한":"Embrace","차가운":"Frost","장난기 많은":"Reprise","도도한":"Noir","순수한":"Veil","신비로운":"Oracle","열정적인":"Ardor","차분한":"Hush","자유로운":"Drift","우아한":"Soiree","강인한":"Reign","몽환적인":"Reverie","관능적인":"Velours","쾌활한":"Spark","섬세한":"Lace","대담한":"Gambit","청량한":"Breeze","쓸쓸한":"Elegy","능청스러운":"Wink","고독한":"Solitude","따뜻한":"Hearth","영리한":"Cipher","천진한":"Lullaby","고요한":"Stillness"};
+var PRESETS=["#c0527a","#e8734a","#f2c14e","#6aa86b","#3fa7a3","#4a78c9","#8b5fc7","#f4f0ec","#2b2430"];
+var N=[
+{n:"베르가못",e:"Bergamot",l:1,t:["쾌활한","장난기 많은","우아한"],h:60,d:"갓 껍질을 벗긴 듯 톡 터지는 시트러스"},
+{n:"유자",e:"Yuzu",l:1,t:["쾌활한","순수한","자유로운"],h:48,d:"겨울 햇살 같은 새콤달콤한 향"},
+{n:"핑크 페퍼",e:"Pink_Pepper",l:1,t:["도도한","열정적인","강인한"],h:355,d:"코끝을 간질이는 따끔한 스파이스"},
+{n:"자몽",e:"Grapefruit",l:1,t:["쾌활한","도도한","자유로운"],h:20,d:"과즙이 튀는 쌉싸름한 청량감"},
+{n:"민트",e:"Cool_Mint",l:1,t:["차가운","차분한","쾌활한"],h:165,d:"한 줄기 서늘한 바람 같은 투명함"},
+{n:"청사과",e:"Green_Apple",l:1,t:["순수한","장난기 많은","쾌활한"],h:110,d:"한입 베어 문 듯 아삭한 풋풋함"},
+{n:"씨솔트",e:"Sea_Salt",l:1,t:["자유로운","차분한","차가운"],h:205,d:"파도가 지나간 자리의 짭짤한 공기"},
+{n:"카다멈",e:"Cardamom",l:1,t:["신비로운","강인한","도도한"],h:30,d:"차갑게 번지는 은근한 스파이스"},
+{n:"블랙커런트",e:"Black_Currant",l:1,t:["관능적인","몽환적인","장난기 많은"],h:285,d:"농익어 짙게 번지는 베리의 달콤함"},
+{n:"장미",e:"Rose",l:2,t:["열정적인","우아한","관능적인"],h:345,d:"벨벳처럼 겹겹이 피어나는 꽃잎"},
+{n:"피오니",e:"Peony",l:2,t:["다정한","순수한","우아한"],h:330,d:"물기 머금은 보드라운 꽃잎"},
+{n:"자스민",e:"Jasmine",l:2,t:["관능적인","우아한","몽환적인"],h:50,d:"밤공기에 퍼지는 농밀한 꽃향"},
+{n:"라벤더",e:"Lavender",l:2,t:["차분한","몽환적인","다정한"],h:265,d:"해 질 녘 들판의 포근한 보랏빛"},
+{n:"아이리스",e:"Iris",l:2,t:["차가운","우아한","신비로운"],h:255,d:"분첩처럼 차갑고 고운 파우더리함"},
+{n:"그린티",e:"Green_Tea",l:2,t:["차분한","순수한","자유로운"],h:130,d:"갓 우린 찻잎의 맑은 여운"},
+{n:"오렌지 블로썸",e:"Orange_Blossom",l:2,t:["다정한","쾌활한","순수한"],h:35,d:"하얗게 피어난 다정한 꽃내음"},
+{n:"바이올렛 리프",e:"Violet_Leaf",l:2,t:["차가운","몽환적인","도도한"],h:180,d:"젖은 풀잎 같은 서늘한 초록빛"},
+{n:"시나몬",e:"Cinnamon",l:2,t:["열정적인","강인한","다정한"],h:15,d:"체온처럼 번지는 따뜻한 스파이스"},
+{n:"은방울꽃",e:"Lily_Valley",l:2,t:["순수한","차분한","다정한"],h:140,m:1,d:"이슬 맺힌 듯 맑고 순한 꽃향"},
+{n:"무화과",e:"Fig_Leaf",l:2,t:["자유로운","신비로운","장난기 많은"],h:100,d:"껍질째 베어 문 듯 달고 푸른 과육"},
+{n:"머스크",e:"Skin_Musk",l:3,t:["다정한","순수한","관능적인"],h:null,m:1,d:"맨살에 남은 체온 같은 보드라움"},
+{n:"샌달우드",e:"Creamy_Sandalwood",l:3,t:["차분한","우아한","다정한"],h:30,d:"크리미하게 감싸는 부드러운 나무결"},
+{n:"앰버",e:"Amber",l:3,t:["열정적인","관능적인","다정한"],h:30,d:"불빛처럼 은은하게 데워지는 온기"},
+{n:"바닐라",e:"Vanilla",l:3,t:["다정한","쾌활한","관능적인"],h:40,d:"따뜻한 디저트처럼 달콤한 여운"},
+{n:"파촐리",e:"Patchouli",l:3,t:["신비로운","자유로운","관능적인"],h:90,d:"젖은 흙처럼 깊고 묘한 잔향"},
+{n:"오우드",e:"Dark_Oud",l:3,t:["강인한","신비로운","도도한"],h:null,dk:2,d:"어둠 속에서 피어오르는 묵직한 수지향"},
+{n:"레더",e:"Soft_Leather",l:3,t:["도도한","강인한","차가운"],h:null,dk:2,d:"길들여진 가죽처럼 도도한 질감"},
+{n:"시더우드",e:"Cedarwood",l:3,t:["강인한","차분한","차가운"],h:25,d:"마른 숲처럼 단단하고 깨끗한 나무향"},
+{n:"인센스",e:"Incense",l:3,t:["신비로운","몽환적인","차분한"],h:null,dk:1,d:"가느다랗게 피어오르는 연기의 신비"},
+{n:"통카빈",e:"Tonka_Bean",l:3,t:["다정한","몽환적인","열정적인"],h:35,d:"아몬드 같은 달콤하고 포근한 온기"},
+{n:"오크모스",e:"Oakmoss",l:3,t:["자유로운","차가운","강인한"],h:120,d:"이끼 낀 숲길의 서늘한 초록"},
+{n:"레몬",e:"Lemon_Zest",l:1,t:["청량한","쾌활한","영리한"],h:55,d:"갓 짜낸 듯 날카롭게 맑은 산미"},
+{n:"라임",e:"Lime",l:1,t:["청량한","대담한","자유로운"],h:100,d:"얼음 위로 튀는 싱그러운 초록 산미"},
+{n:"만다린",e:"Mandarin",l:1,t:["따뜻한","천진한","쾌활한"],h:35,d:"손끝에 번지는 달큰한 귤 껍질"},
+{n:"배",e:"Pure_Pear",l:1,t:["순수한","천진한","섬세한"],h:95,d:"맑은 과즙이 도는 투명한 단맛"},
+{n:"진저",e:"Ginger",l:1,t:["대담한","열정적인","영리한"],h:40,d:"혀끝을 톡 쏘는 알싸한 온기"},
+{n:"화이트 피치",e:"White_Peach",l:1,t:["다정한","천진한","능청스러운"],h:18,d:"솜털 보송한 살구빛 과즙"},
+{n:"오존",e:"Ozone",l:1,t:["청량한","고독한","차가운"],h:200,d:"비 온 뒤 허공에 번지는 투명한 공기"},
+{n:"튜베로즈",e:"Tuberose",l:2,t:["관능적인","대담한","도도한"],h:45,d:"한밤에 만개하는 진하고 하얀 꽃"},
+{n:"프리지아",e:"Freesia",l:2,t:["천진한","쾌활한","다정한"],h:55,d:"봄볕 아래 상큼하게 피는 노란 꽃"},
+{n:"체리 블로썸",e:"Cherry_Blossom",l:2,t:["섬세한","순수한","쓸쓸한"],h:340,d:"흩날리다 사라지는 연분홍 꽃잎"},
+{n:"화이트 티",e:"White_Tea",l:2,t:["고요한","섬세한","차분한"],h:75,d:"김이 오르는 찻잔 같은 고요한 맑음"},
+{n:"캐모마일",e:"Chamomile",l:2,t:["따뜻한","고요한","다정한"],h:50,d:"햇볕에 말린 풀꽃의 포근한 단내"},
+{n:"로즈마리",e:"Rosemary",l:2,t:["영리한","청량한","자유로운"],h:140,d:"손끝에 스친 허브의 또렷한 초록"},
+{n:"블랙티",e:"Black_Tea",l:2,t:["쓸쓸한","고독한","능청스러운"],h:25,d:"식어 가는 찻잔 같은 깊고 떫은 여운"},
+{n:"베티버",e:"Vetiver",l:3,t:["고독한","강인한","고요한"],h:110,d:"마른 뿌리처럼 깔끔하고 흙내 나는 깊이"},
+{n:"벤조인",e:"Benzoin",l:3,t:["따뜻한","쓸쓸한","다정한"],h:30,d:"오래된 책장 같은 달콤한 수지향"},
+{n:"앰버그리스",e:"Ambergris",l:3,t:["섬세한","신비로운","관능적인"],h:210,d:"바다 내음이 스민 짭짤하고 포근한 잔향"},
+{n:"스웨이드",e:"Suede",l:3,t:["섬세한","도도한","따뜻한"],h:30,d:"손끝에 닿는 보드라운 가죽의 결"},
+{n:"코코넛 밀크",e:"Creamy_Coconut",l:3,t:["천진한","자유로운","따뜻한"],h:45,d:"햇볕에 데워진 피부 같은 크리미한 단내"},
+{n:"스모키 버치",e:"Smoky_Birch",l:3,t:["쓸쓸한","고독한","대담한"],h:null,dk:1,d:"꺼진 모닥불 곁에 남은 그을린 나무"},
+{n:"다크 카카오",e:"Dark_Cacao",l:3,t:["대담한","관능적인","능청스러운"],h:20,d:"씁쓸하게 녹아내리는 진한 카카오"}
+];
+var LN={1:"TOP NOTE",2:"MIDDLE NOTE",3:"BASE NOTE"};
+var sel=[],canDl=false;
+
+function $(i){return document.getElementById(i)}
+function el(tag,txt,cls){var e=document.createElement(tag);if(txt!==undefined)e.textContent=txt;if(cls)e.className=cls;return e}
+function jo(w,p){var a=p.split("/"),c=w.charCodeAt(w.length-1),has=false,rl=false;if(c>=44032&&c<=55203){var j=(c-44032)%28;has=j>0;rl=(j===8)}
+ return w+(p==="으로/로"?(has&&!rl?"으로":"로"):(has?a[0]:a[1]))}
+function hsl(hex){
+ var r=parseInt(hex.substr(1,2),16)/255,g=parseInt(hex.substr(3,2),16)/255,b=parseInt(hex.substr(5,2),16)/255;
+ var mx=Math.max(r,g,b),mn=Math.min(r,g,b),l=(mx+mn)/2,s=0,h=0,d=mx-mn;
+ if(d){s=d/(1-Math.abs(2*l-1));
+  if(mx===r)h=((g-b)/d)%6;else if(mx===g)h=(b-r)/d+2;else h=(r-g)/d+4;
+  h=(h*60+360)%360}
+ return{h:h,s:s,l:l};
+}
+function hd(a,b){var d=Math.abs(a-b)%360;return d>180?360-d:d}
+function cname(c){
+ if(c.l<.2)return"블랙";
+ if(c.s<.15)return c.l>.75?"아이보리":"그레이";
+ var h=c.h;
+ if(h<15||h>=345)return"레드";if(h<40)return"오렌지";if(h<70)return"골드";if(h<160)return"그린";
+ if(h<200)return"틸";if(h<255)return"블루";if(h<290)return"바이올렛";return"핑크";
+}
+function hash(s){var x=7;for(var i=0;i<s.length;i++)x=(x*31+s.charCodeAt(i))%9000;return 1000+x}
+
+function buildForm(){
+ var box=$("traits");
+ TRAITS.forEach(function(t){
+  var b=el("button",t,"chip");b.type="button";b.setAttribute("aria-pressed","false");
+  b.onclick=function(){
+   var i=sel.indexOf(t);
+   if(i>=0)sel.splice(i,1);else if(sel.length<4)sel.push(t);
+   b.setAttribute("aria-pressed",sel.indexOf(t)>=0?"true":"false");
+   $("cnt").textContent=sel.length+" / 4 선택";
+  };
+  box.appendChild(b);
+ });
+ PRESETS.forEach(function(c){
+  var s=el("button","","sw");s.type="button";s.style.background=c;s.setAttribute("aria-label",c);
+  s.onclick=function(){$("col").value=c;setUi(c)};
+  $("presets").appendChild(s);
+ });
+ $("col").oninput=function(){setUi(this.value)};
+}
+function setUi(c){document.documentElement.style.setProperty("--ui",c)}
+
+function score(n,c,jit){
+ var s=0;
+ n.t.forEach(function(t){if(sel.indexOf(t)>=0)s+=2});
+ if(n.h!==null)s+=3*Math.max(0,1-hd(n.h,c.h)/80)*Math.max(.25,c.s);
+ if(n.dk&&c.l<.3)s+=n.dk*1.5;
+ if(n.m&&(c.s<.2||c.l>.8))s+=2.5;
+ return s+Math.random()*jit;
+}
+function pick(layer,c,jit,used){
+ var list=N.filter(function(n){return n.l===layer&&used.indexOf(n.n)<0});
+ list.forEach(function(n){n._s=score(n,c,jit)});
+ list.sort(function(a,b){return b._s-a._s});
+ return list.slice(0,3);
+}
+
+function bottle(shape,acc,name,c){
+ var body;
+ if(shape==="sharp")body='<path d="M30 62 L90 62 L96 72 L96 140 Q96 150 86 150 L34 150 Q24 150 24 140 L24 72 Z"/>';
+ else if(shape==="slim")body='<path d="M40 60 L80 60 Q88 60 88 70 L88 142 Q88 152 78 152 L42 152 Q32 152 32 142 L32 70 Q32 60 40 60 Z"/>';
+ else body='<path d="M60 58 Q104 58 104 100 Q104 152 60 152 Q16 152 16 100 Q16 58 60 58 Z"/>';
+ var gl=c.l<.3?"#3a3436":(c.s<.2&&c.l>.8?"#efe9e0":acc);
+ $("bottle").innerHTML='<svg viewBox="0 0 120 160" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="gg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="'+gl+'" stop-opacity=".55"/><stop offset="1" stop-color="#14100f" stop-opacity=".95"/></linearGradient></defs>'
+ +'<circle cx="60" cy="30" r="16" fill="#efe3cf"/><rect x="42" y="42" width="36" height="14" fill="'+acc+'"/>'
+ +'<g fill="url(#gg)" stroke="#fff" stroke-opacity=".18">'+body+'</g>'
+ +'<rect x="34" y="88" width="52" height="30" fill="#f5f1ea"/><text id="bl" x="60" y="107" text-anchor="middle" font-size="9" font-family="Georgia,serif" fill="#2a2326" letter-spacing="1"></text></svg>';
+ $("bl").textContent=name.toUpperCase().slice(0,7);
+}
+
+function pickOne(a){return a[Math.floor(Math.random()*a.length)]}
+function esc(x){return x.replace(/[&<>"']/g,function(m){return{"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[m]})}
+function lines(n){var w=n.toUpperCase().split(/\s+/).filter(Boolean),o=[];w.forEach(function(x){while(x.length>7){o.push(x.slice(0,6));x=x.slice(6)}o.push(x)});return o.slice(0,3)}
+var VN={"다정한":"곁에 머물고 싶은 온기","차가운":"손끝이 시릴 만큼 정제된 거리감","장난기 많은":"웃음을 숨긴 짓궂은 반전","도도한":"쉽게 곁을 내주지 않는 품격","순수한":"때 묻지 않은 맑음","신비로운":"다 알 수 없는 여백","열정적인":"식지 않는 열기","차분한":"흔들리지 않는 고요","자유로운":"어디에도 매이지 않는 바람결","우아한":"몸에 밴 단정한 품위","강인한":"꺾이지 않는 단단함","몽환적인":"꿈과 현실 사이의 흐릿한 경계","관능적인":"숨결처럼 가까운 농도","쾌활한":"주변을 환하게 물들이는 활기","섬세한":"놓치기 쉬운 결까지 살피는 세심함","대담한":"망설임 없는 한 걸음","청량한":"막힘없이 통과하는 시원함","쓸쓸한":"말없이 남는 쓸쓸한 여백","능청스러운":"모르는 척 건네는 능청","고독한":"혼자인 시간에 깊어지는 사색","따뜻한":"체온처럼 번지는 다정함","영리한":"한 수 앞을 읽는 눈치","천진한":"거리낌 없는 천진함","고요한":"소리 없이 가라앉는 평온"};
+function vn(i){return sel.length?VN[sel[i%sel.length]]:"고유한 개성"}
+var CEN={"레드":"Crimson","오렌지":"Ember","골드":"Golden","그린":"Verdant","틸":"Deep_Teal","블루":"Midnight_Blue","바이올렛":"Violet","핑크":"Blush","아이보리":"Ivory","블랙":"Noir","그레이":"Ash_Grey"};
+var EB=["Maison de Parfum · Private Studio Edition","Atelier des Notes · Signature Collection","Parfumerie Nocturne · Limited Archive","Le Journal des Senteurs · Character Edition","Maison Fragment · Bespoke Series"];
+var XT=["Private_Archive","Slow_Burn","Quiet_Signature","After_Hours","Skin_Memory","Late_Reverie","Soft_Spotlight","Off_Stage"];
+function last(e){var a=e.split("_");return a[a.length-1]}
+function tagList(T,M,B,c){
+ var t0=sel.length?TE[sel[0]]:"Signature";
+ return [t0+"_"+last(B[0].e),(CEN[cname(c)]||"Signature")+"_"+last(M[0].e),T[0].e,pickOne(XT)];
+}
+function flaconText(name,fin,sd,c,t){
+ var warm=c.s>=.3&&c.h>=25&&c.h<75,mt=warm?"브러시드 골드":"브러시드 플래티넘";
+ return pickOne([
+  jo(fin,"을/를")+" "+jo(sd,"으로/로")+" 깎아냈습니다. 병목에는 "+cname(c)+" 새틴 리본을 매듭지어, "+t+" 분위기 아래 감춰진 취향과 서사를 암시합니다.",
+  fin+" 바디에 "+mt+" 캡을 매치했습니다. "+name+"의 손끝에 늘 닿는 질감을 떠올리며 "+jo(sd,"을/를")+" 다듬어, 과시하지 않아도 단번에 각인되는 "+t+" 미학을 대변합니다.",
+  "빛을 머금었다 놓아주는 "+fin+". "+jo(sd,"으로/로")+" 마무리한 보틀 위에 "+mt+" 캡이 얹혀, 서랍 속에서도 "+name+"의 존재감을 조용히 증명합니다.",
+  name+"의 "+t+" 결을 그대로 옮긴 병입니다. "+jo(sd,"으로/로")+" 잡은 윤곽 위에 "+mt+" 캡을 올려, 손에 쥘수록 은근한 무게가 느껴지도록 했습니다.",
+  "라벨에는 "+name+"의 이름을 얇은 테두리로 새겼습니다. "+jo(fin,"으로/로")+" 감싼 "+sd+" 위에 "+mt+" 캡을 더해, 말하지 않아도 전해지는 분위기를 만들었습니다."
+ ]);
+}
+function bottle2(shape,acc,name,c){
+ var h=Math.round(c.h),L=lines(name);
+ var light=(c.s<.2&&c.l>.8),dark=c.l<.35;
+ var g1=light?"#f1ece3":(dark?"#2d323b":"hsl("+h+",30%,32%)"),g2=light?"#cdc6b9":"#0d0c0f";
+ var warm=c.s>=.3&&h>=25&&h<75;
+ var m=warm?["#f6e3ae","#a98a3f","#f1dfa5"]:["#f7f8fa","#8d94a0","#e6e9ee"];
+ var ink=light?"#2a2326":"#e6e1d8";
+ var SH={
+  round:{b:'<path d="M60 58 Q104 58 104 102 Q104 154 60 154 Q16 154 16 102 Q16 58 60 58Z"/>',cap:'<circle cx="60" cy="32" r="15" fill="url(#mg)"/><rect x="43" y="42" width="34" height="14" fill="'+acc+'"/>',cy:110,w:46},
+  sharp:{b:'<rect x="28" y="72" width="64" height="88" rx="2"/>',cap:'<rect x="49" y="40" width="22" height="30" rx="1" fill="url(#mg)"/>',cy:118,w:44},
+  cube:{b:'<rect x="48" y="76" width="24" height="12"/><rect x="22" y="86" width="76" height="74" rx="5"/>',cap:'<rect x="44" y="46" width="32" height="32" rx="3" fill="url(#mg)"/>',cy:124,w:52},
+  slim:{b:'<path d="M40 62 L80 62 Q88 62 88 72 L88 148 Q88 158 78 158 L42 158 Q32 158 32 148 L32 72 Q32 62 40 62Z"/>',cap:'<rect x="48" y="34" width="24" height="30" rx="2" fill="url(#mg)"/>',cy:112,w:40},
+  tall:{b:'<rect x="38" y="66" width="44" height="94" rx="14"/>',cap:'<rect x="48" y="38" width="24" height="30" rx="2" fill="url(#mg)"/><rect x="40" y="64" width="40" height="5" fill="'+acc+'"/>',cy:118,w:36}
+ }[shape]||null;
+ if(!SH)return;
+ var lh=8+L.length*11,ly=SH.cy-lh/2,tx="";
+ L.forEach(function(x,i){tx+='<text x="60" y="'+(ly+11+i*11)+'" text-anchor="middle" font-size="7" font-family="Georgia,serif" fill="'+ink+'" letter-spacing=".8">'+esc(x)+'</text>'});
+ $("bottle").innerHTML='<svg viewBox="0 0 120 170" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="bg2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="'+g1+'"/><stop offset="1" stop-color="'+g2+'"/></linearGradient><linearGradient id="mg" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="'+m[0]+'"/><stop offset=".5" stop-color="'+m[1]+'"/><stop offset="1" stop-color="'+m[2]+'"/></linearGradient></defs>'
+ +SH.cap+'<g fill="url(#bg2)" stroke="#fff" stroke-opacity=".18" stroke-width=".8">'+SH.b+'</g>'
+ +'<rect x="'+(60-SH.w/2)+'" y="'+ly+'" width="'+SH.w+'" height="'+lh+'" fill="none" stroke="'+ink+'" stroke-opacity=".75" stroke-width=".7"/>'+tx+'</svg>';
+}
+function rTop(name,T,v){var a=T[0].d,b=T[1].d,c=T[2].d;return pickOne([
+ jo(name,"을/를")+" 처음 마주한 사람이 가장 먼저 느끼는 건 "+v+"입니다. "+jo(a,"이/가")+" 숨을 열고, "+jo(b,"과/와")+" "+jo(c,"이/가")+" 그 위로 가볍게 겹쳐집니다.",
+ "문을 열고 들어서는 순간의 "+jo(name,"을/를")+" 향으로 옮겼습니다. "+jo(a,"으로/로")+" 시선을 끌고, "+jo(b,"으로/로")+" 결을 세운 뒤, "+jo(c,"을/를")+" 살짝 얹어 "+jo(v,"을/를")+" 완성했습니다.",
+ jo(v,"이/가")+" 가장 먼저 닿는 노트입니다. "+a+", 그리고 "+b+". 여기에 "+jo(c,"을/를")+" 더해 "+name+"다운 첫 숨을 만들었습니다.",
+ "스치듯 지나가도 기억에 남도록 "+jo(a,"을/를")+" 앞세웠습니다. "+jo(b,"과/와")+" "+jo(c,"이/가")+" 뒤따라 "+v+"의 윤곽을 선명하게 그립니다.",
+ "아직 아무것도 말하지 않았는데 이미 "+name+"임을 알 수 있는 향. "+a+"에 "+b+", "+jo(c,"이/가")+" 어우러지며 "+jo(v,"을/를")+" 가장 먼저 드러냅니다."
+]);}
+function rMid(name,M,v){var a=M[0].d,b=M[1].d,c=M[2].d;return pickOne([
+ jo(name,"이/가")+" 경계를 풀었을 때 드러나는 본모습입니다. "+jo(a,"으로/로")+" 중심을 잡고, "+b+", "+jo(c,"이/가")+" 겹겹이 쌓여 "+jo(v,"을/를")+" 그려 냅니다.",
+ "향의 한가운데에는 "+jo(v,"이/가")+" 놓여 있습니다. "+jo(a,"과/와")+" "+jo(b,"이/가")+" 맞물리고 "+c+"까지 번지며, 쉽게 설명되지 않는 "+name+"의 속마음을 천천히 열어 보입니다.",
+ "겉으로 다 말하지 않아도 알 만한 사람은 알아보는 "+name+"의 심장부. "+jo(a,"을/를")+" 중심으로 "+jo(b,"과/와")+" "+jo(c,"을/를")+" 엮어 "+jo(v,"을/를")+" 입체적으로 표현했습니다.",
+ "시간이 지나 향이 안정될 즈음 "+jo(a,"이/가")+" 중심을 잡습니다. 그 곁에 "+jo(b,"과/와")+" "+jo(c,"이/가")+" 머물며 "+name+"의 "+jo(v,"을/를")+" 조용히 말해 줍니다.",
+ jo(name,"을/를")+" 이해하는 열쇠가 되는 층입니다. "+jo(a,"으로/로")+" 문을 열고 "+jo(b,"으로/로")+" 한 겹 더 들어가면, "+jo(c,"이/가")+" "+v+"의 이유를 나직이 들려줍니다."
+]);}
+function rBase(name,B,v){var a=B[0].d,b=B[1].d,c=B[2].d;return pickOne([
+ "마지막까지 남는 잔향은 "+a+"입니다. 체온과 만날수록 "+jo(b,"과/와")+" "+jo(c,"이/가")+" 번져, "+v+"의 여운을 오래도록 남깁니다.",
+ jo(name,"이/가")+" 떠난 자리에 오래 남는 것은 "+v+". "+jo(a,"과/와")+" "+jo(b,"이/가")+" 천천히 데워지고, "+jo(c,"을/를")+" 더해 쉽게 지워지지 않는 서명을 남깁니다.",
+ "가장 가까이 다가온 사람만 알 수 있는 "+name+"의 체향입니다. "+a+", 그 아래 "+b+", 마지막으로 "+jo(c,"이/가")+" 번지며 "+jo(v,"을/를")+" 끝까지 놓지 않습니다.",
+ "하루가 끝나고 향이 살결에 스며든 뒤에야 알게 되는 "+name+"의 진짜 얼굴. "+jo(a,"으로/로")+" 바닥을 다지고 "+jo(b,"과/와")+" "+jo(c,"을/를")+" 겹쳐, "+v+"의 깊이를 남깁니다.",
+ "한 번 스며들면 쉽게 빠져나갈 수 없는 잔향. "+a+"에 "+b+", "+jo(c,"이/가")+" 어우러져 "+jo(name,"이/가")+" 지닌 "+jo(v,"을/를")+" 끝까지 지켜 냅니다."
+]);}
+
+function run(jit){
+ var hex=$("col").value,c=hsl(hex),h=Math.round(c.h);
+ var name=$("nm").value.trim()||"이 캐릭터";
+ var tname=$("nm").value.trim()||"YOUR CHARACTER";
+ var out=[],used=[];
+ [1,2,3].forEach(function(l){var ps=pick(l,c,jit,used);ps.forEach(function(p){used.push(p.n)});out.push(ps)});
+ var T=out[0],M=out[1],B=out[2];
+ function tr(i){return sel.length?sel[i%sel.length]:"고유한"}
+ // theme tokens
+ var sat=Math.max(Math.round(c.s*100),c.s<.15?8:38);
+ var s2=c.s<.15?8:Math.min(sat,60);
+ var card=$("pcard").style;
+ card.setProperty("--acc","hsl("+h+","+s2+"%,66%)");
+ card.setProperty("--acc2","hsl("+h+","+Math.round(s2*.7)+"%,42%)");
+ card.setProperty("--cbg","hsl("+h+","+(c.s<.15?6:22)+"%,10%)");
+ card.setProperty("--cin","hsl("+h+","+(c.s<.15?6:20)+"%,6%)");
+ card.setProperty("--cchip","hsl("+h+","+(c.s<.15?6:18)+"%,15%)");
+ card.setProperty("--cln","hsl("+h+","+(c.s<.15?6:16)+"%,20%)");
+ var acc="hsl("+h+","+s2+"%,66%)";
+ // header
+ $("tag").textContent="NO. "+hash(tname+hex)+" · "+tname.toUpperCase();
+ $("eb").textContent=pickOne(EB);
+ var suf=sel.length?SUF[sel[0]]:"Signature";
+ var tp=Math.random(),E=function(x){return x.replace(/_/g," ")};
+ $("ttl").textContent=tp<.4?E(T[0].e)+" "+suf:(tp<.7?E(M[0].e)+" & "+E(B[0].e):E(B[0].e)+" : The "+suf);
+ $("sub").textContent=pickOne([T[0].n+"에서 "+B[0].n+"까지 — "+tr(0)+" 매력을 담은 잔향의 서사",jo(T[0].n,"과/와")+" "+B[0].n+" 사이, "+tr(0)+" 마음이 머무는 자리","첫 숨엔 "+T[0].n+", 마지막 온기엔 "+B[0].n+" — "+name+"의 이야기",jo(name,"을/를")+" 위한 단 하나의 시그니처 향",M[0].n+"의 결 위로 "+jo(vn(0),"이/가")+" 번지는 시간"]);
+ // flacon
+ var shape="round";
+ if(sel.some(function(t){return["강인한","도도한","차가운","대담한","고독한"].indexOf(t)>=0}))shape="sharp";
+ else if(sel.some(function(t){return["우아한","몽환적인","신비로운","섬세한","고요한"].indexOf(t)>=0}))shape="slim";
+ if(shape==="sharp"&&Math.random()<.5)shape="cube";else if(shape==="slim"&&Math.random()<.5)shape="tall";else if(shape==="round"&&Math.random()<.3)shape="tall";
+ var sd={round:"부드러운 곡선 실루엣",sharp:"각진 면이 살아 있는 직선 실루엣",slim:"가늘고 길게 뻗은 우아한 실루엣",cube:"묵직하게 각진 정육면체 실루엣",tall:"곧게 뻗은 원통형 실루엣"}[shape];
+ var fin=c.l<.3?"스모키 글래스":(c.s<.2&&c.l>.8?"반투명 프로스티드 글래스":"은은하게 물든 "+cname(c)+" 틴트 글래스");
+ $("fd").textContent=flaconText(name,fin,sd,c,tr(1));
+ bottle2(shape,acc,tname,c);
+ // tags
+ var tg=$("tags");tg.textContent="";
+ tagList(T,M,B,c).forEach(function(x){tg.appendChild(el("span","#"+x))});
+ // layers
+ var ly=$("layers");ly.textContent="";
+ function add(l,ps,reason){
+  var w=el("div","","ly"),hd=el("div","","lh");
+  hd.appendChild(el("span",LN[l],"ln"));
+  hd.appendChild(el("span",ps.map(function(p){return p.n}).join(" · "),"lv"));
+  var p=el("p","","lr");p.appendChild(el("b","[선정 이유] "));p.appendChild(document.createTextNode(reason));
+  w.appendChild(hd);w.appendChild(p);ly.appendChild(w);
+ }
+ add(1,T,rTop(name,T,vn(0)));
+ add(2,M,rMid(name,M,vn(1)));
+ add(3,B,rBase(name,B,vn(2)));
+ $("result").style.display="block";
+ $("save").style.display=canDl?"block":"none";
+ $("msg").textContent="";
+ $("pcard").scrollIntoView({behavior:"smooth",block:"start"});
+}
+
+async function saveImg(){
+ var msg=$("msg");
+ try{
+  var dl=await claude.use("downloads");
+  if(!dl){msg.textContent="이 화면에서는 저장을 지원하지 않아요. 카드를 스크린샷으로 저장해 주세요.";return}
+  msg.textContent="이미지 만드는 중…";
+  var cv=await html2canvas($("pcard"),{scale:2,backgroundColor:null,useCORS:false});
+  var blob=await new Promise(function(r){cv.toBlob(r,"image/png")});
+  var nm=($("nm").value.trim()||"perfume").replace(/[\s\/\\'"]/g,"_");
+  await dl.save({filename:"perfume_"+nm+".png",data:blob});
+  msg.textContent="저장했어요!";
+ }catch(e){
+  msg.textContent=(e&&e.code==="declined")?"저장을 취소했어요.":"저장하지 못했어요. 카드를 스크린샷으로 저장해 주세요.";
+ }
+}
+
+buildForm();setUi("#c0527a");
+$("go").onclick=function(){run(0.6)};
+$("again").onclick=function(){run(2.5)};
+$("save").onclick=saveImg;
+try{claude.use("downloads").then(function(d){canDl=!!d;if($("result").style.display==="block"&&canDl)$("save").style.display="block"}).catch(function(){})}catch(e){}
+</script>
+</body>
+</html>
