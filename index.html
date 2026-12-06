@@ -353,13 +353,15 @@ function run(jit){
 async function saveImg(){
  var msg=$("msg");
  try{
-  var dl=await claude.use("downloads");
-  if(!dl){msg.textContent="이 화면에서는 저장을 지원하지 않아요. 카드를 스크린샷으로 저장해 주세요.";return}
+  var dl=null;
+  if(!standalone){dl=await claude.use("downloads");if(!dl){msg.textContent="이 화면에서는 저장을 지원하지 않아요. 카드를 스크린샷으로 저장해 주세요.";return}}
   msg.textContent="이미지 만드는 중…";
   var cv=await html2canvas($("pcard"),{scale:2,backgroundColor:null,useCORS:false});
   var blob=await new Promise(function(r){cv.toBlob(r,"image/png")});
   var nm=($("nm").value.trim()||"perfume").replace(/[\s\/\\'"]/g,"_");
-  await dl.save({filename:"perfume_"+nm+".png",data:blob});
+  var fn="perfume_"+nm+".png";
+  if(standalone){var u=URL.createObjectURL(blob),a=document.createElement("a");a.href=u;a.download=fn;document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(u)},4000)}
+  else{await dl.save({filename:fn,data:blob})}
   msg.textContent="저장했어요!";
  }catch(e){
   msg.textContent=(e&&e.code==="declined")?"저장을 취소했어요.":"저장하지 못했어요. 카드를 스크린샷으로 저장해 주세요.";
@@ -370,7 +372,8 @@ buildForm();setUi("#c0527a");
 $("go").onclick=function(){run(0.6)};
 $("again").onclick=function(){run(2.5)};
 $("save").onclick=saveImg;
-try{claude.use("downloads").then(function(d){canDl=!!d;if($("result").style.display==="block"&&canDl)$("save").style.display="block"}).catch(function(){})}catch(e){}
+var standalone=(typeof claude==="undefined"||!claude||typeof claude.use!=="function");
+if(standalone){canDl=true}else{try{claude.use("downloads").then(function(d){canDl=!!d;if($("result").style.display==="block"&&canDl)$("save").style.display="block"}).catch(function(){})}catch(e){}}
 </script>
 </body>
 </html>
