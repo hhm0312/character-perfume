@@ -2,105 +2,224 @@
 <html lang="ko">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>캐릭터 향수 노트 추천</title>
-<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&display=swap" rel="stylesheet">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>나만의 향수 아틀리에</title>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#faf7f4;--card:#fff;--text:#2a2326;--sub:#7a6f74;--line:#e8dfe0;--chip:#f1eaec;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#171316;--card:#221c20;--text:#f4ecee;--sub:#a99da3;--line:#382f34;--chip:#2e262b}}
-:root[data-theme="dark"]{--bg:#171316;--card:#221c20;--text:#f4ecee;--sub:#a99da3;--line:#382f34;--chip:#2e262b}
-*{box-sizing:border-box}
-html{scroll-padding-top:env(safe-area-inset-top,0px)}
-body{margin:0;background:var(--bg);color:var(--text);font-family:"Pretendard","Apple SD Gothic Neo","Noto Sans KR",sans-serif;line-height:1.6}
-main{max-width:560px;margin:0 auto;padding:28px 18px 48px}
-h1{font-size:24px;margin:0 0 4px}
-.lead{color:var(--sub);margin:0 0 22px;font-size:14px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;margin-bottom:16px}
-label.t{display:block;font-weight:600;font-size:14px;margin-bottom:8px}
-input[type=text]{width:100%;padding:11px 13px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--text);font-size:15px;font-family:inherit}
-.chips{display:flex;flex-wrap:wrap;gap:8px}
-.chip{border:1px solid var(--line);background:var(--chip);color:var(--text);padding:7px 13px;border-radius:999px;font-size:14px;cursor:pointer;font-family:inherit}
-.chip[aria-pressed=true]{background:var(--ui,#c0527a);border-color:var(--ui,#c0527a);color:#fff}
-.hint{font-size:12px;color:var(--sub);margin-top:6px}
-.colorrow{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
-input[type=color]{width:52px;height:44px;border:none;background:none;padding:0;cursor:pointer}
-.sw{width:30px;height:30px;border-radius:50%;border:2px solid var(--card);box-shadow:0 0 0 1px var(--line);cursor:pointer;padding:0}
-.go{width:100%;padding:14px;border:none;border-radius:14px;background:var(--ui,#c0527a);color:#fff;font-size:16px;font-weight:700;cursor:pointer;font-family:inherit}
-.go.sec{background:var(--chip);color:var(--text);margin-top:10px}
-#result{display:none;margin-top:22px}
-
-/* result card: always dark, tinted by theme color */
-#cardwrap{padding:0}
-#pcard{background:var(--cbg);border-top:3px solid var(--acc);border-radius:10px;padding:26px 20px 24px;color:#d9d0d0;border-left:1px solid var(--cln);border-right:1px solid var(--cln);border-bottom:1px solid var(--cln)}
-.tag{display:inline-block;font-family:"Cinzel",Georgia,serif;letter-spacing:.18em;font-size:11px;color:var(--acc);border:1px solid var(--cln);background:var(--cchip);padding:6px 10px;margin-bottom:18px}
-.eyebrow{font-family:"Cinzel",Georgia,serif;letter-spacing:.2em;font-size:9px;color:#8d8386;text-align:center;margin:0 0 18px;text-transform:uppercase}
-.ttl{font-family:"Cinzel",Georgia,serif;font-weight:700;font-size:26px;line-height:1.2;color:#fff;text-transform:uppercase;letter-spacing:.02em;margin:0 0 8px;word-break:keep-all}
-.sub{font-size:13px;color:#9b9193;margin:0 0 20px}
-.flacon{display:flex;gap:16px;align-items:center;background:var(--cin);border:1px solid var(--cln);padding:16px;margin-bottom:16px}
-.flacon svg{flex:0 0 78px;width:78px;height:auto}
-.flacon h4{margin:0 0 4px;font-size:14px;color:#fff}
-.flacon p{margin:0;font-size:12px;line-height:1.65;color:#a39a9c}
-.tags{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:20px}
-.tags span{background:var(--cchip);color:#cfc6c8;font-size:11px;padding:6px 10px;border-radius:3px}
-.ly{border-left:2px solid var(--acc2);padding:2px 0 2px 14px;margin-bottom:18px}
-.ly:last-child{margin-bottom:0}
-.lh{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-bottom:8px}
-.ln{font-family:"Cinzel",Georgia,serif;letter-spacing:.2em;font-size:11px;color:#8d8386;white-space:nowrap}
-.lv{font-size:15px;font-weight:700;color:#fff;text-align:right}
-.lr{margin:0;font-size:12.5px;line-height:1.75;color:#b3a9ab}
-.lr b{color:#e9e1e2}
-.again{margin-top:14px}
+/* VOICE: 조용하고 우아한 밤의 조향 아틀리에
+   IDEA: 조향사의 향료 선반(오르간)과 유리 플라스크
+   PICTURE: 캐릭터 색으로 물드는 플라스크, 떨어지는 방울, 층층이 쌓이는 향
+   COLOUR and TYPE: 테마색이 스민 깊은 밤색, 금빛 포인트 / Cinzel + Noto Sans KR
+   LAYOUT: 단계별 한 화면, 넓으면 왼쪽 무대·오른쪽 작업대, 좁으면 위아래 */
+:root{color-scheme:dark;--h:335;--s:45%;--bg:hsl(var(--h) 24% 7%);--pn:hsl(var(--h) 18% 11%);--pn2:hsl(var(--h) 16% 15%);--ln:hsl(var(--h) 14% 22%);--ink:#f3ece9;--sub:#b5a8aa;--acc:hsl(var(--h) var(--s) 70%);--acc2:hsl(var(--h) var(--s) 48%);--gold:#e3c98a}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:radial-gradient(120% 70% at 50% -10%,hsl(var(--h) 30% 16%),var(--bg) 60%) fixed,var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans KR","Apple SD Gothic Neo",sans-serif;overflow-x:clip;transition:background .6s}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.cz{font-family:Cinzel,Georgia,serif}
+.btn{min-height:48px;padding:12px 20px;border:0;border-radius:14px;background:var(--acc2);color:#fff;font-weight:700;font-size:16px}
+.btn:disabled{opacity:.35;cursor:not-allowed}
+.btn.ghost{background:var(--pn2);color:var(--ink);border:1px solid var(--ln)}
+.chip{min-height:40px;border:1px solid var(--ln);background:var(--pn2);padding:7px 14px;border-radius:999px;font-size:14px}
+.chip[aria-pressed=true]{background:var(--acc2);border-color:var(--acc);color:#fff}
+.hint{font-size:13px;color:var(--sub)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
-<main>
-<h1>🌸 캐릭터 향수 노트 추천</h1>
-<p class="lead">캐릭터 설정이랑 테마색만 넣으면, 어울리는 향 노트를 카드로 뽑아줘요.</p>
 
-<div class="card">
-<label class="t" for="nm">캐릭터 이름 (선택)</label>
-<input type="text" id="nm" placeholder="예: 세아" maxlength="12">
+<style>
+header{max-width:1080px;margin:0 auto;padding:28px max(4vw,16px) 10px}
+h1{font-size:clamp(28px,5vw,40px);line-height:1.1;margin:0 0 6px;text-wrap:balance}
+.lead{margin:0;color:var(--sub);font-size:15px}
+.steps{display:flex;gap:6px;margin:18px 0 0;padding:0;list-style:none;flex-wrap:wrap}
+.steps button{border:1px solid var(--ln);background:none;border-radius:999px;padding:6px 12px;font-size:13px;color:var(--sub);min-height:36px}
+.steps button[aria-current=step]{background:var(--pn2);color:var(--ink);border-color:var(--acc)}
+.steps button:disabled{opacity:.4;cursor:default}
+</style>
+<header>
+<h1>나만의 향수 아틀리에</h1>
+<p class="lead">캐릭터를 정하고, 향료를 한 방울씩 떨어뜨리고, 흔들어 섞어 병에 담아 보세요.</p>
+<ol class="steps" id="steps"></ol>
+</header>
+
+<style>
+.lab{max-width:1080px;margin:0 auto;padding:12px max(4vw,16px) 48px;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:22px;align-items:start}
+#stage{position:sticky;top:12px;background:linear-gradient(180deg,var(--pn),hsl(var(--h) 20% 6%));border:1px solid var(--ln);border-radius:22px;padding:18px;text-align:center}
+#stage svg{width:100%;max-width:300px;height:auto;display:block;margin:0 auto;touch-action:none}
+#stage .cap{font-size:14px;color:var(--sub);margin:8px 0 0}
+#stage .cap b{color:var(--ink)}
+.b3{position:relative;width:100%;min-height:240px}
+.b3 canvas{display:block;width:100%!important;border-radius:14px;cursor:grab;touch-action:pan-y}
+.b3 canvas:active{cursor:grabbing}
+.b3 svg{max-width:220px}
+.shelf{height:10px;margin:2px auto 0;max-width:300px;border-radius:4px;background:linear-gradient(#5b4334,#2c1f18);box-shadow:0 8px 18px #000a}
+.wob{animation:wob .18s linear infinite alternate;transform-origin:50% 90%}
+@keyframes wob{from{transform:rotate(-4deg)}to{transform:rotate(4deg)}}
+.bub{animation:bub 2.4s ease-in infinite}
+@keyframes bub{from{transform:translateY(0);opacity:.7}to{transform:translateY(-70px);opacity:0}}
+.panel{background:var(--pn);border:1px solid var(--ln);border-radius:22px;padding:20px}
+.panel h2{font-size:20px;margin:0 0 4px}
+.panel .sec{margin-top:18px}
+.panel label.t{display:block;font-weight:700;font-size:15px;margin-bottom:8px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+input[type=text]{width:100%;min-height:46px;padding:10px 14px;border-radius:12px;border:1px solid var(--ln);background:var(--bg);font-size:16px}
+.colorrow{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+input[type=color]{width:52px;height:44px;border:0;background:none;padding:0}
+.sw{width:32px;height:32px;border-radius:50%;border:2px solid var(--pn);box-shadow:0 0 0 1px var(--ln);padding:0}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}
+.row .btn{flex:1 1 140px}
+.step[hidden],.lab[hidden]{display:none}
+@media(max-width:760px){.lab{grid-template-columns:minmax(0,1fr)}#stage{position:relative;top:0;padding:12px}#stage svg{max-width:200px}}
+</style>
+<div class="lab" id="lab">
+<div id="stage" aria-live="polite"></div>
+
+<div>
+<!-- STEP 0: 캐릭터 -->
+<section class="step panel" id="s0">
+<h2>오늘의 의뢰인</h2>
+<p class="hint">이 향수의 주인이 될 캐릭터를 알려 주세요. 고른 성격과 색에 맞는 향료를 추천해 드려요.</p>
+<div class="sec"><label class="t" for="nm">캐릭터 이름</label><input type="text" id="nm" maxlength="12" placeholder="예: 세아"></div>
+<div class="sec"><label class="t">성격 키워드 <span class="hint" id="cnt">0 / 4</span></label><div class="chips" id="traits"></div></div>
+<div class="sec"><label class="t" for="col">테마색</label><div class="colorrow"><input type="color" id="col" value="#c0527a"><div class="chips" id="presets"></div></div></div>
+<div class="row"><button class="btn" id="enter">아틀리에 입장</button></div>
+</section>
+
+<!-- STEP 1: 조향 -->
+<style>
+.tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;background:var(--bg);padding:5px;border-radius:14px}
+.tabs button{border:0;background:none;border-radius:10px;min-height:44px;font-size:13px;color:var(--sub);line-height:1.2}
+.tabs button[aria-selected=true]{background:var(--pn2);color:var(--ink);box-shadow:inset 0 0 0 1px var(--acc2)}
+.tabs small{display:block;font-size:11px;opacity:.8}
+.vials{display:grid;grid-template-columns:repeat(auto-fill,minmax(118px,1fr));gap:8px;margin-top:12px}
+.vial{position:relative;display:flex;gap:10px;align-items:center;text-align:left;background:var(--pn2);border:1px solid var(--ln);border-radius:14px;padding:10px;min-height:60px;transition:transform .12s}
+.vial:active{transform:scale(.96)}
+.vial .vl{flex:none;width:16px;height:30px;border-radius:3px 3px 8px 8px;background:var(--c);box-shadow:inset -4px 0 0 #0003,0 0 12px color-mix(in srgb,var(--c) 40%,transparent);position:relative;margin-top:6px}
+.vial .vl::before{content:"";position:absolute;left:3px;right:3px;top:-7px;height:6px;border-radius:2px;background:var(--gold)}
+.vial b{display:block;font-size:14px;line-height:1.25}
+.vial small{display:block;font-size:11px;color:var(--sub);font-family:Cinzel,Georgia,serif;letter-spacing:.04em}
+.vial .n{position:absolute;top:-7px;right:-5px;min-width:22px;height:22px;border-radius:11px;background:var(--acc);color:#1a1014;font-size:12px;font-weight:700;display:grid;place-items:center;padding:0 5px}
+.vial.rec{border-color:color-mix(in srgb,var(--gold) 55%,transparent)}
+.vial.rec::after{content:"추천";position:absolute;bottom:-7px;right:8px;font-size:10px;background:var(--gold);color:#2a1d10;border-radius:6px;padding:0 5px;font-weight:700}
+.info{min-height:48px;margin-top:14px;padding:10px 12px;border-radius:12px;background:var(--bg);font-size:14px;color:var(--sub)}
+.info b{color:var(--ink)}
+.bal{margin-top:14px;display:grid;gap:8px}
+.bal .r{display:grid;grid-template-columns:64px minmax(0,1fr) 44px;gap:8px;align-items:center;font-size:13px}
+.bal .tr{position:relative;height:10px;border-radius:5px;background:var(--bg);overflow:hidden}
+.bal .zn{position:absolute;top:0;bottom:0;background:color-mix(in srgb,var(--gold) 22%,transparent)}
+.bal .fl{position:absolute;left:0;top:0;bottom:0;border-radius:5px;background:var(--acc);transition:width .3s}
+.bal .p{text-align:right;color:var(--sub)}
+.formula{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.formula span{display:inline-flex;align-items:center;gap:6px;background:var(--bg);border:1px solid var(--ln);border-radius:999px;padding:3px 4px 3px 10px;font-size:13px}
+.formula i{width:10px;height:10px;border-radius:50%;background:var(--c)}
+.formula button{border:0;background:var(--pn2);border-radius:50%;width:28px;height:28px;font-size:15px;line-height:1}
+.toggle{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--sub);margin-top:10px}
+.toggle input{width:18px;height:18px;accent-color:var(--acc2)}
+</style>
+<section class="step panel" id="s1" hidden>
+<h2>향료 선반</h2>
+<p class="hint">병을 누르면 한 방울씩 떨어져요. 최대 15방울, 탑·미들·베이스를 모두 한 방울 이상 넣어야 섞을 수 있어요.</p>
+<div class="tabs" role="tablist" id="tabs"></div>
+<label class="toggle"><input type="checkbox" id="showRec" checked> 캐릭터에게 어울리는 향료 표시</label>
+<div class="vials" id="vials"></div>
+<div class="info" id="info">향료를 눌러 보세요. 향의 느낌이 여기 나타나요.</div>
+<div class="bal" id="bal"></div>
+<p class="hint" style="margin:6px 0 0">금빛 구간은 조향사들이 흔히 쓰는 비율이에요.</p>
+<div class="formula" id="formula"></div>
+<div class="row"><button class="btn ghost" id="undo">한 방울 되돌리기</button><button class="btn ghost" id="clear">비우기</button><button class="btn" id="toMix">섞으러 가기</button></div>
+</section>
+
+<!-- STEP 2: 블렌딩 -->
+<style>
+.hold{position:relative;overflow:hidden;width:100%;min-height:64px;border-radius:16px;border:1px solid var(--acc2);background:var(--pn2);font-size:17px;font-weight:700;user-select:none;-webkit-user-select:none;touch-action:none}
+.hold .pf{position:absolute;left:0;top:0;bottom:0;background:var(--acc2);opacity:.55;width:0}
+.hold span{position:relative}
+.blot{margin-top:16px;display:grid;grid-template-columns:70px minmax(0,1fr);gap:16px;align-items:center}
+.paper{height:170px;width:40px;margin:0 auto;background:#f6f0e6;clip-path:polygon(0 0,100% 0,100% 82%,50% 100%,0 82%);position:relative}
+.paper i{position:absolute;left:4px;right:4px;bottom:10%;height:55%;border-radius:40% 40% 50% 50%;filter:blur(6px);opacity:.85;transition:background .4s}
+input[type=range]{width:100%;accent-color:var(--acc);height:32px}
+.tm{font-size:24px;font-weight:700;margin:0}
+.ph{font-size:14px;color:var(--acc);margin:0 0 8px}
+.sn{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.sn span{font-size:13px;padding:3px 10px;border-radius:999px;background:var(--bg);border:1px solid var(--ln);transition:opacity .3s}
+</style>
+<section class="step panel" id="s2" hidden>
+<h2>블렌딩</h2>
+<p class="hint">아래 버튼(또는 플라스크)을 꾹 누르고 있으면 흔들어 섞여요. 손을 떼면 멈춰요.</p>
+<button class="hold" id="hold"><i class="pf" id="pf"></i><span id="holdT">꾹 눌러 섞기</span></button>
+<div id="sniff" hidden>
+<div class="sec"><label class="t" for="tl">시향지로 시간에 따라 맡아 보기</label>
+<div class="blot"><div class="paper"><i id="paperC"></i></div>
+<div><p class="tm" id="tmv">뿌린 직후</p><p class="ph" id="phv"></p><input type="range" id="tl" min="0" max="100" value="0" aria-label="뿌린 뒤 지난 시간"><div class="sn" id="snv"></div></div></div></div>
+</div>
+<div class="row"><button class="btn ghost" id="back1">선반으로</button><button class="btn" id="toBottle" disabled>병 고르기</button></div>
+</section>
+
+<!-- STEP 3: 보틀 -->
+<section class="step panel" id="s3" hidden>
+<h2>플라콘 디자인</h2>
+<p class="hint">완성된 향을 담을 병을 골라 주세요.</p>
+<div class="sec"><label class="t">병 모양</label><div class="chips" id="shapes"></div></div>
+<div class="sec"><label class="t">캡</label><div class="chips" id="caps"></div></div>
+<div class="sec"><label class="t" for="pn">향수 이름</label><input type="text" id="pn" maxlength="28"><p class="hint" style="margin:6px 0 0">조합한 향료로 지은 이름이에요. 바꿔도 돼요.</p></div>
+<div class="row"><button class="btn ghost" id="back2">다시 섞기</button><button class="btn" id="finish">완성하기</button></div>
+</section>
+</div>
 </div>
 
-<div class="card">
-<label class="t">성격 키워드 (최대 4개)</label>
-<div class="chips" id="traits"></div>
-<div class="hint" id="cnt">0 / 4 선택</div>
-</div>
-
-<div class="card">
-<label class="t">테마색</label>
-<div class="colorrow">
-<input type="color" id="col" value="#c0527a" aria-label="테마색 선택">
-<div class="chips" id="presets"></div>
-</div>
-</div>
-
-<button class="go" id="go">향 노트 뽑기</button>
-
-<div id="result">
-<div id="pcard">
-<div class="eyebrow" id="eb"></div>
-<div class="tag" id="tag"></div>
-<h2 class="ttl" id="ttl"></h2>
-<p class="sub" id="sub"></p>
-<div class="flacon"><div id="bottle"></div><div><h4>Flacon Design (보틀 디자인)</h4><p id="fd"></p></div></div>
-<div class="tags" id="tags"></div>
-<div id="layers"></div>
-</div>
-<button class="go" id="save" style="display:none;margin-top:14px">이미지로 저장</button>
-<button class="go sec again" id="again">다시 뽑기</button>
-<div class="hint" id="msg"></div>
-</div>
-</main>
+<!-- STEP 4: 결과 -->
+<style>
+#s4{max-width:600px;margin:0 auto;padding:12px max(4vw,16px) 56px}
+#pcard{background:hsl(var(--h) 22% 9%);border-top:3px solid var(--acc);border:1px solid var(--ln);border-top-width:3px;border-top-color:var(--acc);border-radius:12px;padding:26px 20px 24px;color:#d9d0d0}
+.eyebrow{letter-spacing:.2em;font-size:10px;color:#8d8386;text-align:center;margin:0 0 18px;text-transform:uppercase}
+.tag{display:inline-block;letter-spacing:.16em;font-size:11px;color:var(--acc);border:1px solid var(--ln);background:var(--pn2);padding:6px 10px;margin-bottom:16px}
+.ttl{font-weight:700;font-size:clamp(22px,6vw,28px);line-height:1.2;color:#fff;margin:0 0 8px;word-break:keep-all}
+.csub{font-size:14px;color:#a89ea0;margin:0 0 18px}
+.score{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:16px}
+.score div{background:var(--pn2);border:1px solid var(--ln);padding:10px;text-align:center}
+.score b{display:block;font-size:24px;color:#fff;line-height:1.2}
+.score small{font-size:11px;color:#9b9193;letter-spacing:.06em}
+.score .g b{color:var(--gold);font-family:Cinzel,Georgia,serif}
+.flacon{display:flex;gap:16px;align-items:center;background:hsl(var(--h) 20% 6%);border:1px solid var(--ln);padding:16px;margin-bottom:16px}
+.flacon .bt{flex:0 0 112px}
+.flacon svg,.flacon img{width:112px;height:auto;display:block;border-radius:6px}
+.flacon h4{margin:0 0 4px;font-size:14px;color:#fff}
+.flacon p{margin:0;font-size:13px;line-height:1.65;color:#a39a9c}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:20px}
+.tags span{background:var(--pn2);color:#cfc6c8;font-size:11px;padding:6px 10px;border-radius:3px}
+.ly{border-left:2px solid var(--acc2);padding:2px 0 2px 14px;margin-bottom:18px}
+.lh{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-bottom:6px;flex-wrap:wrap}
+.ln{letter-spacing:.18em;font-size:11px;color:#8d8386;white-space:nowrap}
+.lv{font-size:15px;font-weight:700;color:#fff;text-align:right}
+.lr{margin:0;font-size:13px;line-height:1.75;color:#b3a9ab}
+.lr b{color:#e9e1e2}
+.verdict{margin-top:6px;padding:14px;background:var(--pn2);border:1px solid var(--ln);font-size:14px;line-height:1.7;color:#d9d0d0}
+.verdict b{color:var(--gold)}
+.foot{margin:14px 0 0;font-size:11px;color:#8d8386;text-align:center;letter-spacing:.08em}
+#msg{text-align:center;margin-top:8px}
+</style>
+<section class="step" id="s4" hidden>
+<div id="pcard"></div>
+<div class="row"><button class="btn" id="save">이미지로 저장</button></div>
+<div class="row" style="margin-top:10px"><button class="btn ghost" id="again">다시 조향하기</button><button class="btn ghost" id="restart">처음부터</button></div>
+<p class="hint" id="msg"></p>
+</section>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.149.0/build/three.min.js"></script>
 <script>
-var TRAITS=["다정한","차가운","장난기 많은","도도한","순수한","신비로운","열정적인","차분한","자유로운","우아한","강인한","몽환적인","관능적인","쾌활한","섬세한","대담한","청량한","쓸쓸한","능청스러운","고독한","따뜻한","영리한","천진한","고요한"];
-var TE={"다정한":"Tender","차가운":"Cool","장난기 많은":"Playful","도도한":"Haughty","순수한":"Pure","신비로운":"Mystic","열정적인":"Fervent","차분한":"Calm","자유로운":"Free","우아한":"Elegant","강인한":"Fierce","몽환적인":"Dreamy","관능적인":"Sensual","쾌활한":"Bright","섬세한":"Delicate","대담한":"Bold","청량한":"Crisp","쓸쓸한":"Wistful","능청스러운":"Sly","고독한":"Solitary","따뜻한":"Warm","영리한":"Clever","천진한":"Innocent","고요한":"Serene"};
-var SUF={"다정한":"Embrace","차가운":"Frost","장난기 많은":"Reprise","도도한":"Noir","순수한":"Veil","신비로운":"Oracle","열정적인":"Ardor","차분한":"Hush","자유로운":"Drift","우아한":"Soiree","강인한":"Reign","몽환적인":"Reverie","관능적인":"Velours","쾌활한":"Spark","섬세한":"Lace","대담한":"Gambit","청량한":"Breeze","쓸쓸한":"Elegy","능청스러운":"Wink","고독한":"Solitude","따뜻한":"Hearth","영리한":"Cipher","천진한":"Lullaby","고요한":"Stillness"};
-var PRESETS=["#c0527a","#e8734a","#f2c14e","#6aa86b","#3fa7a3","#4a78c9","#8b5fc7","#f4f0ec","#2b2430"];
-var N=[
+{
+const TRAITS=["다정한","차가운","장난기 많은","도도한","순수한","신비로운","열정적인","차분한","자유로운","우아한","강인한","몽환적인","관능적인","쾌활한","섬세한","대담한","청량한","쓸쓸한","능청스러운","고독한","따뜻한","영리한","천진한","고요한"];
+const TE={"다정한":"Tender","차가운":"Cool","장난기 많은":"Playful","도도한":"Haughty","순수한":"Pure","신비로운":"Mystic","열정적인":"Fervent","차분한":"Calm","자유로운":"Free","우아한":"Elegant","강인한":"Fierce","몽환적인":"Dreamy","관능적인":"Sensual","쾌활한":"Bright","섬세한":"Delicate","대담한":"Bold","청량한":"Crisp","쓸쓸한":"Wistful","능청스러운":"Sly","고독한":"Solitary","따뜻한":"Warm","영리한":"Clever","천진한":"Innocent","고요한":"Serene"};
+const SUF={"다정한":"Embrace","차가운":"Frost","장난기 많은":"Reprise","도도한":"Noir","순수한":"Veil","신비로운":"Oracle","열정적인":"Ardor","차분한":"Hush","자유로운":"Drift","우아한":"Soiree","강인한":"Reign","몽환적인":"Reverie","관능적인":"Velours","쾌활한":"Spark","섬세한":"Lace","대담한":"Gambit","청량한":"Breeze","쓸쓸한":"Elegy","능청스러운":"Wink","고독한":"Solitude","따뜻한":"Hearth","영리한":"Cipher","천진한":"Lullaby","고요한":"Stillness"};
+const VN={"다정한":"곁에 머물고 싶은 온기","차가운":"손끝이 시릴 만큼 정제된 거리감","장난기 많은":"웃음을 숨긴 짓궂은 반전","도도한":"쉽게 곁을 내주지 않는 품격","순수한":"때 묻지 않은 맑음","신비로운":"다 알 수 없는 여백","열정적인":"식지 않는 열기","차분한":"흔들리지 않는 고요","자유로운":"어디에도 매이지 않는 바람결","우아한":"몸에 밴 단정한 품위","강인한":"꺾이지 않는 단단함","몽환적인":"꿈과 현실 사이의 흐릿한 경계","관능적인":"숨결처럼 가까운 농도","쾌활한":"주변을 환하게 물들이는 활기","섬세한":"놓치기 쉬운 결까지 살피는 세심함","대담한":"망설임 없는 한 걸음","청량한":"막힘없이 통과하는 시원함","쓸쓸한":"말없이 남는 쓸쓸한 여백","능청스러운":"모르는 척 건네는 능청","고독한":"혼자인 시간에 깊어지는 사색","따뜻한":"체온처럼 번지는 다정함","영리한":"한 수 앞을 읽는 눈치","천진한":"거리낌 없는 천진함","고요한":"소리 없이 가라앉는 평온"};
+const PRESETS=["#c0527a","#e8734a","#f2c14e","#6aa86b","#3fa7a3","#4a78c9","#8b5fc7","#f4f0ec","#2b2430"];
+const CEN={"레드":"Crimson","오렌지":"Ember","골드":"Golden","그린":"Verdant","틸":"Deep_Teal","블루":"Midnight_Blue","바이올렛":"Violet","핑크":"Blush","아이보리":"Ivory","블랙":"Noir","그레이":"Ash_Grey"};
+const EB=["Maison de Parfum · Private Studio Edition","Atelier des Notes · Signature Collection","Parfumerie Nocturne · Limited Archive","Le Journal des Senteurs · Character Edition","Maison Fragment · Bespoke Series"];
+const XT=["Private_Archive","Slow_Burn","Quiet_Signature","After_Hours","Skin_Memory","Late_Reverie","Soft_Spotlight","Off_Stage"];
+const N=[
 {n:"베르가못",e:"Bergamot",l:1,t:["쾌활한","장난기 많은","우아한"],h:60,d:"갓 껍질을 벗긴 듯 톡 터지는 시트러스"},
 {n:"유자",e:"Yuzu",l:1,t:["쾌활한","순수한","자유로운"],h:48,d:"겨울 햇살 같은 새콤달콤한 향"},
 {n:"핑크 페퍼",e:"Pink_Pepper",l:1,t:["도도한","열정적인","강인한"],h:355,d:"코끝을 간질이는 따끔한 스파이스"},
@@ -110,6 +229,13 @@ var N=[
 {n:"씨솔트",e:"Sea_Salt",l:1,t:["자유로운","차분한","차가운"],h:205,d:"파도가 지나간 자리의 짭짤한 공기"},
 {n:"카다멈",e:"Cardamom",l:1,t:["신비로운","강인한","도도한"],h:30,d:"차갑게 번지는 은근한 스파이스"},
 {n:"블랙커런트",e:"Black_Currant",l:1,t:["관능적인","몽환적인","장난기 많은"],h:285,d:"농익어 짙게 번지는 베리의 달콤함"},
+{n:"레몬",e:"Lemon_Zest",l:1,t:["청량한","쾌활한","영리한"],h:55,d:"갓 짜낸 듯 날카롭게 맑은 산미"},
+{n:"라임",e:"Lime",l:1,t:["청량한","대담한","자유로운"],h:100,d:"얼음 위로 튀는 싱그러운 초록 산미"},
+{n:"만다린",e:"Mandarin",l:1,t:["따뜻한","천진한","쾌활한"],h:35,d:"손끝에 번지는 달큰한 귤 껍질"},
+{n:"배",e:"Pure_Pear",l:1,t:["순수한","천진한","섬세한"],h:95,d:"맑은 과즙이 도는 투명한 단맛"},
+{n:"진저",e:"Ginger",l:1,t:["대담한","열정적인","영리한"],h:40,d:"혀끝을 톡 쏘는 알싸한 온기"},
+{n:"화이트 피치",e:"White_Peach",l:1,t:["다정한","천진한","능청스러운"],h:18,d:"솜털 보송한 살구빛 과즙"},
+{n:"오존",e:"Ozone",l:1,t:["청량한","고독한","차가운"],h:200,d:"비 온 뒤 허공에 번지는 투명한 공기"},
 {n:"장미",e:"Rose",l:2,t:["열정적인","우아한","관능적인"],h:345,d:"벨벳처럼 겹겹이 피어나는 꽃잎"},
 {n:"피오니",e:"Peony",l:2,t:["다정한","순수한","우아한"],h:330,d:"물기 머금은 보드라운 꽃잎"},
 {n:"자스민",e:"Jasmine",l:2,t:["관능적인","우아한","몽환적인"],h:50,d:"밤공기에 퍼지는 농밀한 꽃향"},
@@ -121,6 +247,13 @@ var N=[
 {n:"시나몬",e:"Cinnamon",l:2,t:["열정적인","강인한","다정한"],h:15,d:"체온처럼 번지는 따뜻한 스파이스"},
 {n:"은방울꽃",e:"Lily_Valley",l:2,t:["순수한","차분한","다정한"],h:140,m:1,d:"이슬 맺힌 듯 맑고 순한 꽃향"},
 {n:"무화과",e:"Fig_Leaf",l:2,t:["자유로운","신비로운","장난기 많은"],h:100,d:"껍질째 베어 문 듯 달고 푸른 과육"},
+{n:"튜베로즈",e:"Tuberose",l:2,t:["관능적인","대담한","도도한"],h:45,d:"한밤에 만개하는 진하고 하얀 꽃"},
+{n:"프리지아",e:"Freesia",l:2,t:["천진한","쾌활한","다정한"],h:55,d:"봄볕 아래 상큼하게 피는 노란 꽃"},
+{n:"체리 블로썸",e:"Cherry_Blossom",l:2,t:["섬세한","순수한","쓸쓸한"],h:340,d:"흩날리다 사라지는 연분홍 꽃잎"},
+{n:"화이트 티",e:"White_Tea",l:2,t:["고요한","섬세한","차분한"],h:75,d:"김이 오르는 찻잔 같은 고요한 맑음"},
+{n:"캐모마일",e:"Chamomile",l:2,t:["따뜻한","고요한","다정한"],h:50,d:"햇볕에 말린 풀꽃의 포근한 단내"},
+{n:"로즈마리",e:"Rosemary",l:2,t:["영리한","청량한","자유로운"],h:140,d:"손끝에 스친 허브의 또렷한 초록"},
+{n:"블랙티",e:"Black_Tea",l:2,t:["쓸쓸한","고독한","능청스러운"],h:25,d:"식어 가는 찻잔 같은 깊고 떫은 여운"},
 {n:"머스크",e:"Skin_Musk",l:3,t:["다정한","순수한","관능적인"],h:null,m:1,d:"맨살에 남은 체온 같은 보드라움"},
 {n:"샌달우드",e:"Creamy_Sandalwood",l:3,t:["차분한","우아한","다정한"],h:30,d:"크리미하게 감싸는 부드러운 나무결"},
 {n:"앰버",e:"Amber",l:3,t:["열정적인","관능적인","다정한"],h:30,d:"불빛처럼 은은하게 데워지는 온기"},
@@ -132,20 +265,6 @@ var N=[
 {n:"인센스",e:"Incense",l:3,t:["신비로운","몽환적인","차분한"],h:null,dk:1,d:"가느다랗게 피어오르는 연기의 신비"},
 {n:"통카빈",e:"Tonka_Bean",l:3,t:["다정한","몽환적인","열정적인"],h:35,d:"아몬드 같은 달콤하고 포근한 온기"},
 {n:"오크모스",e:"Oakmoss",l:3,t:["자유로운","차가운","강인한"],h:120,d:"이끼 낀 숲길의 서늘한 초록"},
-{n:"레몬",e:"Lemon_Zest",l:1,t:["청량한","쾌활한","영리한"],h:55,d:"갓 짜낸 듯 날카롭게 맑은 산미"},
-{n:"라임",e:"Lime",l:1,t:["청량한","대담한","자유로운"],h:100,d:"얼음 위로 튀는 싱그러운 초록 산미"},
-{n:"만다린",e:"Mandarin",l:1,t:["따뜻한","천진한","쾌활한"],h:35,d:"손끝에 번지는 달큰한 귤 껍질"},
-{n:"배",e:"Pure_Pear",l:1,t:["순수한","천진한","섬세한"],h:95,d:"맑은 과즙이 도는 투명한 단맛"},
-{n:"진저",e:"Ginger",l:1,t:["대담한","열정적인","영리한"],h:40,d:"혀끝을 톡 쏘는 알싸한 온기"},
-{n:"화이트 피치",e:"White_Peach",l:1,t:["다정한","천진한","능청스러운"],h:18,d:"솜털 보송한 살구빛 과즙"},
-{n:"오존",e:"Ozone",l:1,t:["청량한","고독한","차가운"],h:200,d:"비 온 뒤 허공에 번지는 투명한 공기"},
-{n:"튜베로즈",e:"Tuberose",l:2,t:["관능적인","대담한","도도한"],h:45,d:"한밤에 만개하는 진하고 하얀 꽃"},
-{n:"프리지아",e:"Freesia",l:2,t:["천진한","쾌활한","다정한"],h:55,d:"봄볕 아래 상큼하게 피는 노란 꽃"},
-{n:"체리 블로썸",e:"Cherry_Blossom",l:2,t:["섬세한","순수한","쓸쓸한"],h:340,d:"흩날리다 사라지는 연분홍 꽃잎"},
-{n:"화이트 티",e:"White_Tea",l:2,t:["고요한","섬세한","차분한"],h:75,d:"김이 오르는 찻잔 같은 고요한 맑음"},
-{n:"캐모마일",e:"Chamomile",l:2,t:["따뜻한","고요한","다정한"],h:50,d:"햇볕에 말린 풀꽃의 포근한 단내"},
-{n:"로즈마리",e:"Rosemary",l:2,t:["영리한","청량한","자유로운"],h:140,d:"손끝에 스친 허브의 또렷한 초록"},
-{n:"블랙티",e:"Black_Tea",l:2,t:["쓸쓸한","고독한","능청스러운"],h:25,d:"식어 가는 찻잔 같은 깊고 떫은 여운"},
 {n:"베티버",e:"Vetiver",l:3,t:["고독한","강인한","고요한"],h:110,d:"마른 뿌리처럼 깔끔하고 흙내 나는 깊이"},
 {n:"벤조인",e:"Benzoin",l:3,t:["따뜻한","쓸쓸한","다정한"],h:30,d:"오래된 책장 같은 달콤한 수지향"},
 {n:"앰버그리스",e:"Ambergris",l:3,t:["섬세한","신비로운","관능적인"],h:210,d:"바다 내음이 스민 짭짤하고 포근한 잔향"},
@@ -154,226 +273,287 @@ var N=[
 {n:"스모키 버치",e:"Smoky_Birch",l:3,t:["쓸쓸한","고독한","대담한"],h:null,dk:1,d:"꺼진 모닥불 곁에 남은 그을린 나무"},
 {n:"다크 카카오",e:"Dark_Cacao",l:3,t:["대담한","관능적인","능청스러운"],h:20,d:"씁쓸하게 녹아내리는 진한 카카오"}
 ];
-var LN={1:"TOP NOTE",2:"MIDDLE NOTE",3:"BASE NOTE"};
-var sel=[],canDl=false;
+const DARKC={Skin_Musk:"#eadfd2",Dark_Oud:"#4a2a1a",Soft_Leather:"#6b4630",Incense:"#8f8a99",Smoky_Birch:"#6e625b"};
+const LN={1:"TOP NOTE",2:"MIDDLE NOTE",3:"BASE NOTE"},LK={1:"탑",2:"미들",3:"베이스"};
+const IDEAL={1:[.2,.3],2:[.3,.4],3:[.3,.5]};
+const CAP=15,STEPS=["캐릭터","조향","블렌딩","보틀","완성"];
+const SHAPES={round:"라운드",sharp:"샤프",cube:"큐브",slim:"슬림",tall:"톨"};
+const CAPS={gold:["골드",["#f6e3ae","#a98a3f","#f1dfa5"]],plat:["플래티넘",["#f7f8fa","#8d94a0","#e6e9ee"]],onyx:["오닉스",["#4a4448","#141114","#3a3438"]]};
 
-function $(i){return document.getElementById(i)}
-function el(tag,txt,cls){var e=document.createElement(tag);if(txt!==undefined)e.textContent=txt;if(cls)e.className=cls;return e}
-function jo(w,p){var a=p.split("/"),c=w.charCodeAt(w.length-1),has=false,rl=false;if(c>=44032&&c<=55203){var j=(c-44032)%28;has=j>0;rl=(j===8)}
+const $=i=>document.getElementById(i);
+function el(t,x,c){const e=document.createElement(t);if(x!==undefined)e.textContent=x;if(c)e.className=c;return e}
+function esc(x){return String(x).replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]))}
+function jo(w,p){const a=p.split("/"),c=w.charCodeAt(w.length-1);let has=false,rl=false;if(c>=44032&&c<=55203){const j=(c-44032)%28;has=j>0;rl=j===8}
  return w+(p==="으로/로"?(has&&!rl?"으로":"로"):(has?a[0]:a[1]))}
-function hsl(hex){
- var r=parseInt(hex.substr(1,2),16)/255,g=parseInt(hex.substr(3,2),16)/255,b=parseInt(hex.substr(5,2),16)/255;
- var mx=Math.max(r,g,b),mn=Math.min(r,g,b),l=(mx+mn)/2,s=0,h=0,d=mx-mn;
- if(d){s=d/(1-Math.abs(2*l-1));
-  if(mx===r)h=((g-b)/d)%6;else if(mx===g)h=(b-r)/d+2;else h=(r-g)/d+4;
-  h=(h*60+360)%360}
- return{h:h,s:s,l:l};
-}
-function hd(a,b){var d=Math.abs(a-b)%360;return d>180?360-d:d}
-function cname(c){
- if(c.l<.2)return"블랙";
- if(c.s<.15)return c.l>.75?"아이보리":"그레이";
- var h=c.h;
- if(h<15||h>=345)return"레드";if(h<40)return"오렌지";if(h<70)return"골드";if(h<160)return"그린";
- if(h<200)return"틸";if(h<255)return"블루";if(h<290)return"바이올렛";return"핑크";
-}
-function hash(s){var x=7;for(var i=0;i<s.length;i++)x=(x*31+s.charCodeAt(i))%9000;return 1000+x}
+function hsl(hex){const r=parseInt(hex.substr(1,2),16)/255,g=parseInt(hex.substr(3,2),16)/255,b=parseInt(hex.substr(5,2),16)/255;
+ const mx=Math.max(r,g,b),mn=Math.min(r,g,b),l=(mx+mn)/2,d=mx-mn;let s=0,h=0;
+ if(d){s=d/(1-Math.abs(2*l-1));if(mx===r)h=((g-b)/d)%6;else if(mx===g)h=(b-r)/d+2;else h=(r-g)/d+4;h=(h*60+360)%360}
+ return{h,s,l}}
+function h2rgb(h,s,l){const k=n=>(n+h/30)%12,a=s*Math.min(l,1-l),f=n=>l-a*Math.max(-1,Math.min(k(n)-3,9-k(n),1));return[f(0)*255,f(8)*255,f(4)*255]}
+function rgb(hex){return[1,3,5].map(i=>parseInt(hex.substr(i,2),16))}
+function hex([r,g,b]){return"#"+[r,g,b].map(v=>Math.round(Math.max(0,Math.min(255,v))).toString(16).padStart(2,"0")).join("")}
+N.forEach(n=>{n.c=n.h==null?DARKC[n.e]:hex(h2rgb(n.h,.55,.58))});
+function hd(a,b){const d=Math.abs(a-b)%360;return d>180?360-d:d}
+function cname(c){if(c.l<.2)return"블랙";if(c.s<.15)return c.l>.75?"아이보리":"그레이";const h=c.h;
+ if(h<15||h>=345)return"레드";if(h<40)return"오렌지";if(h<70)return"골드";if(h<160)return"그린";if(h<200)return"틸";if(h<255)return"블루";if(h<290)return"바이올렛";return"핑크"}
+function hash(s){let x=7;for(let i=0;i<s.length;i++)x=(x*31+s.charCodeAt(i))%9000;return 1000+x}
+function pick(a){return a[Math.floor(Math.random()*a.length)]}
+const clamp=v=>Math.max(0,Math.min(1,v));
 
-function buildForm(){
- var box=$("traits");
- TRAITS.forEach(function(t){
-  var b=el("button",t,"chip");b.type="button";b.setAttribute("aria-pressed","false");
-  b.onclick=function(){
-   var i=sel.indexOf(t);
-   if(i>=0)sel.splice(i,1);else if(sel.length<4)sel.push(t);
-   b.setAttribute("aria-pressed",sel.indexOf(t)>=0?"true":"false");
-   $("cnt").textContent=sel.length+" / 4 선택";
-  };
-  box.appendChild(b);
- });
- PRESETS.forEach(function(c){
-  var s=el("button","","sw");s.type="button";s.style.background=c;s.setAttribute("aria-label",c);
-  s.onclick=function(){$("col").value=c;setUi(c)};
-  $("presets").appendChild(s);
- });
- $("col").oninput=function(){setUi(this.value)};
-}
-function setUi(c){document.documentElement.style.setProperty("--ui",c)}
+const S={step:0,max:0,sel:[],hex:"#c0527a",c:hsl("#c0527a"),drops:{},hist:[],tab:1,mix:0,mixed:false,shape:"round",cap:"gold",pname:"",pending:0};
+const nm=()=>$("nm").value.trim()||"이 캐릭터";
+const tnm=()=>$("nm").value.trim()||"YOUR CHARACTER";
+const vn=i=>S.sel.length?VN[S.sel[i%S.sel.length]]:"고유한 개성";
+const tr=i=>S.sel.length?S.sel[i%S.sel.length]:"고유한";
+const byN=n=>N.find(x=>x.n===n);
+const total=()=>Object.values(S.drops).reduce((a,b)=>a+b,0);
+const lsum=l=>N.filter(n=>n.l===l).reduce((a,n)=>a+(S.drops[n.n]||0),0);
+const used=l=>N.filter(n=>n.l===l&&S.drops[n.n]).sort((a,b)=>S.drops[b.n]-S.drops[a.n]);
+function fit(n){const c=S.c;let s=0;n.t.forEach(t=>{if(S.sel.includes(t))s+=2});
+ if(n.h!=null)s+=3*Math.max(0,1-hd(n.h,c.h)/80)*Math.max(.25,c.s);if(n.dk&&c.l<.3)s+=n.dk*1.5;if(n.m&&(c.s<.2||c.l>.8))s+=2.5;return s}
+function recSet(){const r=new Set();[1,2,3].forEach(l=>N.filter(n=>n.l===l).sort((a,b)=>fit(b)-fit(a)).slice(0,3).forEach(n=>r.add(n.n)));return r}
+function mixColor(w){let t=0,a=[0,0,0];N.forEach(n=>{const k=w(n);if(k>0){const c=rgb(n.c);a=a.map((v,i)=>v+c[i]*k);t+=k}});return t?hex(a.map(v=>v/t)):S.hex}
 
-function score(n,c,jit){
- var s=0;
- n.t.forEach(function(t){if(sel.indexOf(t)>=0)s+=2});
- if(n.h!==null)s+=3*Math.max(0,1-hd(n.h,c.h)/80)*Math.max(.25,c.s);
- if(n.dk&&c.l<.3)s+=n.dk*1.5;
- if(n.m&&(c.s<.2||c.l>.8))s+=2.5;
- return s+Math.random()*jit;
-}
-function pick(layer,c,jit,used){
- var list=N.filter(function(n){return n.l===layer&&used.indexOf(n.n)<0});
- list.forEach(function(n){n._s=score(n,c,jit)});
- list.sort(function(a,b){return b._s-a._s});
- return list.slice(0,3);
-}
+/* ---------- theme ---------- */
+function setTheme(h){S.hex=h;S.c=hsl(h);const c=S.c,r=document.documentElement.style;
+ r.setProperty("--h",Math.round(c.h));r.setProperty("--s",(c.s<.15?8:Math.min(60,Math.max(38,Math.round(c.s*100))))+"%");if(S.step===0)stage()}
 
-function bottle(shape,acc,name,c){
- var body;
- if(shape==="sharp")body='<path d="M30 62 L90 62 L96 72 L96 140 Q96 150 86 150 L34 150 Q24 150 24 140 L24 72 Z"/>';
- else if(shape==="slim")body='<path d="M40 60 L80 60 Q88 60 88 70 L88 142 Q88 152 78 152 L42 152 Q32 152 32 142 L32 70 Q32 60 40 60 Z"/>';
- else body='<path d="M60 58 Q104 58 104 100 Q104 152 60 152 Q16 152 16 100 Q16 58 60 58 Z"/>';
- var gl=c.l<.3?"#3a3436":(c.s<.2&&c.l>.8?"#efe9e0":acc);
- $("bottle").innerHTML='<svg viewBox="0 0 120 160" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="gg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="'+gl+'" stop-opacity=".55"/><stop offset="1" stop-color="#14100f" stop-opacity=".95"/></linearGradient></defs>'
- +'<circle cx="60" cy="30" r="16" fill="#efe3cf"/><rect x="42" y="42" width="36" height="14" fill="'+acc+'"/>'
- +'<g fill="url(#gg)" stroke="#fff" stroke-opacity=".18">'+body+'</g>'
- +'<rect x="34" y="88" width="52" height="30" fill="#f5f1ea"/><text id="bl" x="60" y="107" text-anchor="middle" font-size="9" font-family="Georgia,serif" fill="#2a2326" letter-spacing="1"></text></svg>';
- $("bl").textContent=name.toUpperCase().slice(0,7);
-}
+/* ---------- stepper ---------- */
+function steps(){const o=$("steps");o.textContent="";STEPS.forEach((t,i)=>{const li=el("li"),b=el("button",(i+1)+" "+t);
+ if(i===S.step)b.setAttribute("aria-current","step");b.disabled=i>S.max||i===S.step;b.onclick=()=>go(i);li.appendChild(b);o.appendChild(li)})}
+function go(i){S.step=i;S.max=Math.max(S.max,i);for(let k=0;k<5;k++)$("s"+k).hidden=k!==i;$("lab").hidden=i===4;
+ steps();if(i===1)shelf();if(i===2)blendView();if(i===3)bottleView();if(i<4)stage();window.scrollTo({top:0,behavior:"smooth"})}
 
-function pickOne(a){return a[Math.floor(Math.random()*a.length)]}
-function esc(x){return x.replace(/[&<>"']/g,function(m){return{"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[m]})}
-function lines(n){var w=n.toUpperCase().split(/\s+/).filter(Boolean),o=[];w.forEach(function(x){while(x.length>7){o.push(x.slice(0,6));x=x.slice(6)}o.push(x)});return o.slice(0,3)}
-var VN={"다정한":"곁에 머물고 싶은 온기","차가운":"손끝이 시릴 만큼 정제된 거리감","장난기 많은":"웃음을 숨긴 짓궂은 반전","도도한":"쉽게 곁을 내주지 않는 품격","순수한":"때 묻지 않은 맑음","신비로운":"다 알 수 없는 여백","열정적인":"식지 않는 열기","차분한":"흔들리지 않는 고요","자유로운":"어디에도 매이지 않는 바람결","우아한":"몸에 밴 단정한 품위","강인한":"꺾이지 않는 단단함","몽환적인":"꿈과 현실 사이의 흐릿한 경계","관능적인":"숨결처럼 가까운 농도","쾌활한":"주변을 환하게 물들이는 활기","섬세한":"놓치기 쉬운 결까지 살피는 세심함","대담한":"망설임 없는 한 걸음","청량한":"막힘없이 통과하는 시원함","쓸쓸한":"말없이 남는 쓸쓸한 여백","능청스러운":"모르는 척 건네는 능청","고독한":"혼자인 시간에 깊어지는 사색","따뜻한":"체온처럼 번지는 다정함","영리한":"한 수 앞을 읽는 눈치","천진한":"거리낌 없는 천진함","고요한":"소리 없이 가라앉는 평온"};
-function vn(i){return sel.length?VN[sel[i%sel.length]]:"고유한 개성"}
-var CEN={"레드":"Crimson","오렌지":"Ember","골드":"Golden","그린":"Verdant","틸":"Deep_Teal","블루":"Midnight_Blue","바이올렛":"Violet","핑크":"Blush","아이보리":"Ivory","블랙":"Noir","그레이":"Ash_Grey"};
-var EB=["Maison de Parfum · Private Studio Edition","Atelier des Notes · Signature Collection","Parfumerie Nocturne · Limited Archive","Le Journal des Senteurs · Character Edition","Maison Fragment · Bespoke Series"];
-var XT=["Private_Archive","Slow_Burn","Quiet_Signature","After_Hours","Skin_Memory","Late_Reverie","Soft_Spotlight","Off_Stage"];
-function last(e){var a=e.split("_");return a[a.length-1]}
-function tagList(T,M,B,c){
- var t0=sel.length?TE[sel[0]]:"Signature";
- return [t0+"_"+last(B[0].e),(CEN[cname(c)]||"Signature")+"_"+last(M[0].e),T[0].e,pickOne(XT)];
-}
-function flaconText(name,fin,sd,c,t){
- var warm=c.s>=.3&&c.h>=25&&c.h<75,mt=warm?"브러시드 골드":"브러시드 플래티넘";
- return pickOne([
-  jo(fin,"을/를")+" "+jo(sd,"으로/로")+" 깎아냈습니다. 병목에는 "+cname(c)+" 새틴 리본을 매듭지어, "+t+" 분위기 아래 감춰진 취향과 서사를 암시합니다.",
-  fin+" 바디에 "+mt+" 캡을 매치했습니다. "+name+"의 손끝에 늘 닿는 질감을 떠올리며 "+jo(sd,"을/를")+" 다듬어, 과시하지 않아도 단번에 각인되는 "+t+" 미학을 대변합니다.",
-  "빛을 머금었다 놓아주는 "+fin+". "+jo(sd,"으로/로")+" 마무리한 보틀 위에 "+mt+" 캡이 얹혀, 서랍 속에서도 "+name+"의 존재감을 조용히 증명합니다.",
-  name+"의 "+t+" 결을 그대로 옮긴 병입니다. "+jo(sd,"으로/로")+" 잡은 윤곽 위에 "+mt+" 캡을 올려, 손에 쥘수록 은근한 무게가 느껴지도록 했습니다.",
-  "라벨에는 "+name+"의 이름을 얇은 테두리로 새겼습니다. "+jo(fin,"으로/로")+" 감싼 "+sd+" 위에 "+mt+" 캡을 더해, 말하지 않아도 전해지는 분위기를 만들었습니다."
- ]);
-}
-function bottle2(shape,acc,name,c){
- var h=Math.round(c.h),L=lines(name);
- var light=(c.s<.2&&c.l>.8),dark=c.l<.35;
- var g1=light?"#f1ece3":(dark?"#2d323b":"hsl("+h+",30%,32%)"),g2=light?"#cdc6b9":"#0d0c0f";
- var warm=c.s>=.3&&h>=25&&h<75;
- var m=warm?["#f6e3ae","#a98a3f","#f1dfa5"]:["#f7f8fa","#8d94a0","#e6e9ee"];
- var ink=light?"#2a2326":"#e6e1d8";
- var SH={
-  round:{b:'<path d="M60 58 Q104 58 104 102 Q104 154 60 154 Q16 154 16 102 Q16 58 60 58Z"/>',cap:'<circle cx="60" cy="32" r="15" fill="url(#mg)"/><rect x="43" y="42" width="34" height="14" fill="'+acc+'"/>',cy:110,w:46},
+/* ---------- stage: flask ---------- */
+const FL="M82 16 H118 V84 L172 204 Q180 226 156 226 H44 Q20 226 28 204 L82 84 Z",UNIT=118/CAP,BOT=226;
+function stage(){const st=$("stage");
+ if(S.step===3){if(!$("b3")){st.innerHTML='<div class="b3" id="b3"></div>'+(b3ok()?'':'<div class="shelf"></div>')+'<p class="cap" id="cap"></p><p class="hint" style="margin:4px 0 0">'+(b3ok()?"드래그해서 병을 돌려 볼 수 있어요":"")+"</p>";if(b3ok())b3mount($("b3"))}
+  const liq=mixColor(n=>S.drops[n.n]||0),lb=S.pname||tnm();
+  if(B3.r)b3set(S.shape,S.cap,lb,liq);else $("b3").innerHTML=bottleSVG(S.shape,S.cap,lb,liq,190);
+  $("cap").textContent=SHAPES[S.shape]+" 보틀 · "+CAPS[S.cap][0]+" 캡";return}
+ b3unmount();
+ st.innerHTML='<svg id="fk" viewBox="0 0 200 240" role="img" aria-label="향료를 담는 플라스크"><defs><clipPath id="cl"><path d="'+FL+'"/></clipPath>'
+ +'<linearGradient id="gl" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity=".16"/><stop offset=".4" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#fff" stop-opacity=".08"/></linearGradient></defs>'
+ +'<ellipse cx="100" cy="230" rx="78" ry="7" fill="#000" opacity=".45"/><g id="liq" clip-path="url(#cl)"></g>'
+ +'<path d="'+FL+'" fill="url(#gl)" stroke="#fff" stroke-opacity=".45" stroke-width="2"/><path d="M90 26 V88 L44 196" fill="none" stroke="#fff" stroke-opacity=".22" stroke-width="3" stroke-linecap="round"/>'
+ +'<rect x="78" y="10" width="44" height="8" rx="3" fill="#fff" fill-opacity=".3"/></svg><div class="shelf"></div><p class="cap" id="cap"></p>';
+ const fk=$("fk");fk.onpointerdown=e=>{if(S.step===2&&!S.mixed){e.preventDefault();startHold()}};
+ liquid()}
+function liquid(){const g=$("liq");if(!g)return;let y=BOT,s="";const T=total();
+ if(S.step===0){const h=5*UNIT;s='<rect x="0" y="'+(BOT-h)+'" width="200" height="'+h+'" fill="'+S.hex+'" opacity=".75"/>';
+  $("cap").innerHTML="<b>"+esc(cname(S.c))+"</b> 빛 아틀리에가 준비됐어요";g.innerHTML=s;return}
+ [3,2,1].forEach(l=>used(l).reverse().forEach(n=>{const h=S.drops[n.n]*UNIT;y-=h;s+='<rect class="band" x="0" y="'+y+'" width="200" height="'+(h+.5)+'" fill="'+n.c+'"/><rect x="0" y="'+y+'" width="200" height="1" fill="#fff" opacity=".18"/>'}));
+ if(T){const top=BOT-T*UNIT,mc=mixColor(n=>S.drops[n.n]||0);
+  s+='<g id="mx" opacity="'+S.mix+'"><rect x="0" y="'+top+'" width="200" height="'+(T*UNIT)+'" fill="'+mc+'"/><rect x="0" y="'+top+'" width="200" height="'+(T*UNIT)+'" fill="url(#gl)"/>'
+  +(S.mixed?[60,96,132,80,118].map((x,i)=>'<circle class="bub" style="animation-delay:'+(i*.45)+'s" cx="'+x+'" cy="'+(BOT-6)+'" r="'+(2+i%3)+'" fill="#fff" opacity=".6"/>').join(""):"")+'</g>'
+  +'<ellipse cx="100" cy="'+top+'" rx="90" ry="3" fill="#fff" opacity=".22"/>'}
+ g.innerHTML=s;
+ $("cap").innerHTML=S.step===2?(S.mixed?"<b>블렌딩 완료</b> · 향이 하나로 어우러졌어요":"섞는 중 <b>"+Math.round(S.mix*100)+"%</b>"):"<b>"+T+"</b> / "+CAP+" 방울"}
+
+/* ---------- step 0 ---------- */
+function form(){const box=$("traits");TRAITS.forEach(t=>{const b=el("button",t,"chip");b.type="button";b.setAttribute("aria-pressed","false");
+ b.onclick=()=>{const i=S.sel.indexOf(t);if(i>=0)S.sel.splice(i,1);else if(S.sel.length<4)S.sel.push(t);b.setAttribute("aria-pressed",S.sel.includes(t));$("cnt").textContent=S.sel.length+" / 4"};box.appendChild(b)});
+ PRESETS.forEach(c=>{const s=el("button","","sw");s.type="button";s.style.background=c;s.setAttribute("aria-label","테마색 "+c);s.onclick=()=>{$("col").value=c;setTheme(c)};$("presets").appendChild(s)});
+ $("col").oninput=e=>setTheme(e.target.value)}
+
+/* ---------- step 1: shelf ---------- */
+let AC;function drip(){try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();const o=AC.createOscillator(),g=AC.createGain(),t=AC.currentTime;
+ o.frequency.setValueAtTime(1100,t);o.frequency.exponentialRampToValueAtTime(320,t+.13);g.gain.setValueAtTime(.05,t);g.gain.exponentialRampToValueAtTime(.001,t+.16);o.connect(g).connect(AC.destination);o.start(t);o.stop(t+.17)}catch(e){}}
+function shelf(){const tb=$("tabs");tb.textContent="";[1,2,3].forEach(l=>{const b=el("button");b.setAttribute("role","tab");b.setAttribute("aria-selected",S.tab===l);
+ b.innerHTML=esc(LK[l])+" 노트<small>"+lsum(l)+"방울</small>";b.onclick=()=>{S.tab=l;shelf()};tb.appendChild(b)});
+ const rec=$("showRec").checked?recSet():new Set(),v=$("vials");v.textContent="";
+ N.filter(n=>n.l===S.tab).forEach(n=>{const b=el("button","","vial"+(rec.has(n.n)?" rec":""));b.type="button";b.style.setProperty("--c",n.c);
+  b.innerHTML='<i class="vl"></i><span><b>'+esc(n.n)+"</b><small>"+esc(n.e.replace(/_/g," "))+"</small></span>"+(S.drops[n.n]?'<em class="n">'+S.drops[n.n]+"</em>":"");
+  b.setAttribute("aria-label",n.n+" 한 방울 넣기"+(S.drops[n.n]?", 현재 "+S.drops[n.n]+"방울":""));b.onclick=()=>addDrop(n);v.appendChild(b)});
+ meters()}
+function meters(){const T=total(),bl=$("bal");bl.textContent="";
+ [1,2,3].forEach(l=>{const p=T?lsum(l)/T:0,r=el("div","","r"),[a,b]=IDEAL[l];
+  r.innerHTML="<span>"+LK[l]+'</span><span class="tr"><i class="zn" style="left:'+a*100+"%;width:"+(b-a)*100+'%"></i><i class="fl" style="width:'+p*100+'%"></i></span><span class="p">'+Math.round(p*100)+"%</span>";bl.appendChild(r)});
+ const f=$("formula");f.textContent="";[1,2,3].forEach(l=>used(l).forEach(n=>{const s=el("span");s.style.setProperty("--c",n.c);
+  s.innerHTML="<i></i>"+esc(n.n)+" ×"+S.drops[n.n];const m=el("button","−");m.setAttribute("aria-label",n.n+" 한 방울 빼기");m.onclick=()=>removeDrop(n.n);s.appendChild(m);f.appendChild(s)}));
+ $("toMix").disabled=![1,2,3].every(l=>lsum(l)>0);$("undo").disabled=!S.hist.length;$("clear").disabled=!T}
+function addDrop(n){const info=$("info");if(total()+S.pending>=CAP){info.innerHTML="<b>플라스크가 가득 찼어요.</b> 한 방울 빼거나 섞으러 가세요.";return}
+ info.innerHTML="<b>"+esc(n.n)+"</b> · "+esc(n.d);drip();S.pending++;const fk=$("fk"),reduce=matchMedia("(prefers-reduced-motion:reduce)").matches;
+ const done=()=>{S.pending--;S.drops[n.n]=(S.drops[n.n]||0)+1;S.hist.push(n.n);S.mixed=false;S.mix=0;liquid();shelf()};
+ if(!fk||reduce){done();return}
+ const c=document.createElementNS("http://www.w3.org/2000/svg","circle");c.setAttribute("cx",100);c.setAttribute("cy",0);c.setAttribute("r",5);c.setAttribute("fill",n.c);fk.appendChild(c);
+ const ty=BOT-(total()+S.pending)*UNIT;c.animate([{transform:"translateY(0)"},{transform:"translateY("+ty+"px)"}],{duration:420,easing:"cubic-bezier(.55,0,1,.45)"}).onfinish=()=>{c.remove();done()}}
+function removeDrop(k){if(!S.drops[k])return;S.drops[k]--;if(!S.drops[k])delete S.drops[k];const i=S.hist.lastIndexOf(k);if(i>=0)S.hist.splice(i,1);S.mixed=false;S.mix=0;liquid();shelf()}
+
+/* ---------- step 2: blend ---------- */
+let holding=false,last=0;
+function blendView(){$("sniff").hidden=!S.mixed;$("toBottle").disabled=!S.mixed;$("pf").style.width=S.mix*100+"%";$("holdT").textContent=S.mixed?"다 섞였어요":"꾹 눌러 섞기";if(S.mixed)sniff()}
+function startHold(){if(S.mixed||holding)return;holding=true;last=performance.now();const fk=$("fk");if(fk)fk.classList.add("wob");requestAnimationFrame(tick)}
+function stopHold(){holding=false;const fk=$("fk");if(fk)fk.classList.remove("wob")}
+function tick(t){if(!holding)return;S.mix=Math.min(1,S.mix+(t-last)/2400);last=t;$("pf").style.width=S.mix*100+"%";
+ const mx=$("mx");if(mx)mx.setAttribute("opacity",S.mix);$("cap").innerHTML="섞는 중 <b>"+Math.round(S.mix*100)+"%</b>";
+ if(S.mix>=1){stopHold();S.mixed=true;liquid();blendView();return}requestAnimationFrame(tick)}
+function sniff(){const v=+$("tl").value/100,m=Math.round(480*v*v),I={1:clamp(1-m/45),2:m<15?.4+m/25:clamp(1-(m-30)/260)*.9+.1,3:Math.min(1,.2+m/160)};
+ $("tmv").textContent=m===0?"뿌린 직후":m<60?m+"분 후":(m/60).toFixed(1).replace(".0","")+"시간 후";
+ const dom=[1,2,3].reduce((a,l)=>I[l]*lsum(l)>I[a]*lsum(a)?l:a,1);
+ $("phv").textContent={1:"탑 노트 · 첫인상이 피어나는 시간",2:"미들 노트 · 향의 심장이 드러나는 시간",3:"베이스 노트 · 살결에 남는 잔향의 시간"}[dom];
+ $("paperC").style.background=mixColor(n=>(S.drops[n.n]||0)*Math.pow(I[n.l],2));
+ const sn=$("snv");sn.textContent="";[1,2,3].forEach(l=>used(l).forEach(n=>{const s=el("span",n.n);s.style.opacity=Math.max(.12,I[l]*(.55+.45*S.drops[n.n]/Math.max(1,lsum(l))));s.style.borderColor=n.c;sn.appendChild(s)}))}
+
+/* ---------- step 3: bottle ---------- */
+function lines(n){const w=String(n).toUpperCase().split(/\s+/).filter(Boolean),o=[];w.forEach(x=>{while(x.length>8){o.push(x.slice(0,7));x=x.slice(7)}o.push(x)});return o.slice(0,3)}
+function bottleSVG(shape,cap,name,liq,w){const m=CAPS[cap][1],L=lines(name),acc=getComputedStyle(document.documentElement).getPropertyValue("--acc").trim()||"#d88";
+ const SH={round:{b:'<path d="M60 58 Q104 58 104 102 Q104 154 60 154 Q16 154 16 102 Q16 58 60 58Z"/>',cap:'<circle cx="60" cy="32" r="15" fill="url(#mg)"/><rect x="43" y="42" width="34" height="14" fill="'+acc+'"/>',cy:110,w:46},
   sharp:{b:'<rect x="28" y="72" width="64" height="88" rx="2"/>',cap:'<rect x="49" y="40" width="22" height="30" rx="1" fill="url(#mg)"/>',cy:118,w:44},
   cube:{b:'<rect x="48" y="76" width="24" height="12"/><rect x="22" y="86" width="76" height="74" rx="5"/>',cap:'<rect x="44" y="46" width="32" height="32" rx="3" fill="url(#mg)"/>',cy:124,w:52},
   slim:{b:'<path d="M40 62 L80 62 Q88 62 88 72 L88 148 Q88 158 78 158 L42 158 Q32 158 32 148 L32 72 Q32 62 40 62Z"/>',cap:'<rect x="48" y="34" width="24" height="30" rx="2" fill="url(#mg)"/>',cy:112,w:40},
-  tall:{b:'<rect x="38" y="66" width="44" height="94" rx="14"/>',cap:'<rect x="48" y="38" width="24" height="30" rx="2" fill="url(#mg)"/><rect x="40" y="64" width="40" height="5" fill="'+acc+'"/>',cy:118,w:36}
- }[shape]||null;
- if(!SH)return;
- var lh=8+L.length*11,ly=SH.cy-lh/2,tx="";
- L.forEach(function(x,i){tx+='<text x="60" y="'+(ly+11+i*11)+'" text-anchor="middle" font-size="7" font-family="Georgia,serif" fill="'+ink+'" letter-spacing=".8">'+esc(x)+'</text>'});
- $("bottle").innerHTML='<svg viewBox="0 0 120 170" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="bg2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="'+g1+'"/><stop offset="1" stop-color="'+g2+'"/></linearGradient><linearGradient id="mg" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="'+m[0]+'"/><stop offset=".5" stop-color="'+m[1]+'"/><stop offset="1" stop-color="'+m[2]+'"/></linearGradient></defs>'
- +SH.cap+'<g fill="url(#bg2)" stroke="#fff" stroke-opacity=".18" stroke-width=".8">'+SH.b+'</g>'
- +'<rect x="'+(60-SH.w/2)+'" y="'+ly+'" width="'+SH.w+'" height="'+lh+'" fill="none" stroke="'+ink+'" stroke-opacity=".75" stroke-width=".7"/>'+tx+'</svg>';
-}
-function rTop(name,T,v){var a=T[0].d,b=T[1].d,c=T[2].d;return pickOne([
- jo(name,"을/를")+" 처음 마주한 사람이 가장 먼저 느끼는 건 "+v+"입니다. "+jo(a,"이/가")+" 숨을 열고, "+jo(b,"과/와")+" "+jo(c,"이/가")+" 그 위로 가볍게 겹쳐집니다.",
- "문을 열고 들어서는 순간의 "+jo(name,"을/를")+" 향으로 옮겼습니다. "+jo(a,"으로/로")+" 시선을 끌고, "+jo(b,"으로/로")+" 결을 세운 뒤, "+jo(c,"을/를")+" 살짝 얹어 "+jo(v,"을/를")+" 완성했습니다.",
- jo(v,"이/가")+" 가장 먼저 닿는 노트입니다. "+a+", 그리고 "+b+". 여기에 "+jo(c,"을/를")+" 더해 "+name+"다운 첫 숨을 만들었습니다.",
- "스치듯 지나가도 기억에 남도록 "+jo(a,"을/를")+" 앞세웠습니다. "+jo(b,"과/와")+" "+jo(c,"이/가")+" 뒤따라 "+v+"의 윤곽을 선명하게 그립니다.",
- "아직 아무것도 말하지 않았는데 이미 "+name+"임을 알 수 있는 향. "+a+"에 "+b+", "+jo(c,"이/가")+" 어우러지며 "+jo(v,"을/를")+" 가장 먼저 드러냅니다."
-]);}
-function rMid(name,M,v){var a=M[0].d,b=M[1].d,c=M[2].d;return pickOne([
- jo(name,"이/가")+" 경계를 풀었을 때 드러나는 본모습입니다. "+jo(a,"으로/로")+" 중심을 잡고, "+b+", "+jo(c,"이/가")+" 겹겹이 쌓여 "+jo(v,"을/를")+" 그려 냅니다.",
- "향의 한가운데에는 "+jo(v,"이/가")+" 놓여 있습니다. "+jo(a,"과/와")+" "+jo(b,"이/가")+" 맞물리고 "+c+"까지 번지며, 쉽게 설명되지 않는 "+name+"의 속마음을 천천히 열어 보입니다.",
- "겉으로 다 말하지 않아도 알 만한 사람은 알아보는 "+name+"의 심장부. "+jo(a,"을/를")+" 중심으로 "+jo(b,"과/와")+" "+jo(c,"을/를")+" 엮어 "+jo(v,"을/를")+" 입체적으로 표현했습니다.",
- "시간이 지나 향이 안정될 즈음 "+jo(a,"이/가")+" 중심을 잡습니다. 그 곁에 "+jo(b,"과/와")+" "+jo(c,"이/가")+" 머물며 "+name+"의 "+jo(v,"을/를")+" 조용히 말해 줍니다.",
- jo(name,"을/를")+" 이해하는 열쇠가 되는 층입니다. "+jo(a,"으로/로")+" 문을 열고 "+jo(b,"으로/로")+" 한 겹 더 들어가면, "+jo(c,"이/가")+" "+v+"의 이유를 나직이 들려줍니다."
-]);}
-function rBase(name,B,v){var a=B[0].d,b=B[1].d,c=B[2].d;return pickOne([
- "마지막까지 남는 잔향은 "+a+"입니다. 체온과 만날수록 "+jo(b,"과/와")+" "+jo(c,"이/가")+" 번져, "+v+"의 여운을 오래도록 남깁니다.",
- jo(name,"이/가")+" 떠난 자리에 오래 남는 것은 "+v+". "+jo(a,"과/와")+" "+jo(b,"이/가")+" 천천히 데워지고, "+jo(c,"을/를")+" 더해 쉽게 지워지지 않는 서명을 남깁니다.",
- "가장 가까이 다가온 사람만 알 수 있는 "+name+"의 체향입니다. "+a+", 그 아래 "+b+", 마지막으로 "+jo(c,"이/가")+" 번지며 "+jo(v,"을/를")+" 끝까지 놓지 않습니다.",
- "하루가 끝나고 향이 살결에 스며든 뒤에야 알게 되는 "+name+"의 진짜 얼굴. "+jo(a,"으로/로")+" 바닥을 다지고 "+jo(b,"과/와")+" "+jo(c,"을/를")+" 겹쳐, "+v+"의 깊이를 남깁니다.",
- "한 번 스며들면 쉽게 빠져나갈 수 없는 잔향. "+a+"에 "+b+", "+jo(c,"이/가")+" 어우러져 "+jo(name,"이/가")+" 지닌 "+jo(v,"을/를")+" 끝까지 지켜 냅니다."
-]);}
+  tall:{b:'<rect x="38" y="66" width="44" height="94" rx="14"/>',cap:'<rect x="48" y="38" width="24" height="30" rx="2" fill="url(#mg)"/><rect x="40" y="64" width="40" height="5" fill="'+acc+'"/>',cy:118,w:36}}[shape];
+ const lh=8+L.length*10,ly=SH.cy-lh/2,id="b"+Math.random().toString(36).slice(2,7);
+ let tx="";L.forEach((x,i)=>{tx+='<text x="60" y="'+(ly+10+i*10)+'" text-anchor="middle" font-size="6.5" font-family="Cinzel,Georgia,serif" fill="#2a2326" letter-spacing=".6">'+esc(x)+"</text>"});
+ return('<svg viewBox="0 0 120 170" width="'+w+'" role="img" aria-label="향수병"><defs><linearGradient id="'+id+'g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="'+liq+'" stop-opacity=".9"/><stop offset="1" stop-color="#0d0c0f" stop-opacity=".92"/></linearGradient>'
+ +'<linearGradient id="'+id+'m" x1="0" x2="1"><stop offset="0" stop-color="'+m[0]+'"/><stop offset=".5" stop-color="'+m[1]+'"/><stop offset="1" stop-color="'+m[2]+'"/></linearGradient></defs>'
+ +SH.cap.replace(/url\(#mg\)/g,"url(#"+id+"m)")+'<g fill="url(#'+id+'g)" stroke="#fff" stroke-opacity=".25" stroke-width=".8">'+SH.b+"</g>"
+ +'<rect x="'+(60-SH.w/2)+'" y="'+ly+'" width="'+SH.w+'" height="'+lh+'" fill="#f5f1ea" stroke="#2a2326" stroke-opacity=".5" stroke-width=".5"/>'+tx+"</svg>")}
+function autoName(){const T=used(1)[0],M=used(2)[0],B=used(3)[0],suf=S.sel.length?SUF[S.sel[0]]:"Signature",E=x=>x.replace(/_/g," "),p=Math.random();
+ return p<.4?E(T.e)+" "+suf:(p<.7?E(M.e)+" & "+E(B.e):E(B.e)+" : The "+suf)}
+function bottleView(){if(!S.pname){S.pname=autoName();$("pn").value=S.pname}
+ [["shapes",SHAPES,"shape"],["caps",Object.fromEntries(Object.entries(CAPS).map(([k,v])=>[k,v[0]])),"cap"]].forEach(([id,o,key])=>{const box=$(id);box.textContent="";
+  Object.entries(o).forEach(([k,t])=>{const b=el("button",t,"chip");b.type="button";b.setAttribute("aria-pressed",S[key]===k);b.onclick=()=>{S[key]=k;bottleView();stage()};box.appendChild(b)})})}
 
-function run(jit){
- var hex=$("col").value,c=hsl(hex),h=Math.round(c.h);
- var name=$("nm").value.trim()||"이 캐릭터";
- var tname=$("nm").value.trim()||"YOUR CHARACTER";
- var out=[],used=[];
- [1,2,3].forEach(function(l){var ps=pick(l,c,jit,used);ps.forEach(function(p){used.push(p.n)});out.push(ps)});
- var T=out[0],M=out[1],B=out[2];
- function tr(i){return sel.length?sel[i%sel.length]:"고유한"}
- // theme tokens
- var sat=Math.max(Math.round(c.s*100),c.s<.15?8:38);
- var s2=c.s<.15?8:Math.min(sat,60);
- var card=$("pcard").style;
- card.setProperty("--acc","hsl("+h+","+s2+"%,66%)");
- card.setProperty("--acc2","hsl("+h+","+Math.round(s2*.7)+"%,42%)");
- card.setProperty("--cbg","hsl("+h+","+(c.s<.15?6:22)+"%,10%)");
- card.setProperty("--cin","hsl("+h+","+(c.s<.15?6:20)+"%,6%)");
- card.setProperty("--cchip","hsl("+h+","+(c.s<.15?6:18)+"%,15%)");
- card.setProperty("--cln","hsl("+h+","+(c.s<.15?6:16)+"%,20%)");
- var acc="hsl("+h+","+s2+"%,66%)";
- // header
- $("tag").textContent="NO. "+hash(tname+hex)+" · "+tname.toUpperCase();
- $("eb").textContent=pickOne(EB);
- var suf=sel.length?SUF[sel[0]]:"Signature";
- var tp=Math.random(),E=function(x){return x.replace(/_/g," ")};
- $("ttl").textContent=tp<.4?E(T[0].e)+" "+suf:(tp<.7?E(M[0].e)+" & "+E(B[0].e):E(B[0].e)+" : The "+suf);
- $("sub").textContent=pickOne([T[0].n+"에서 "+B[0].n+"까지 — "+tr(0)+" 매력을 담은 잔향의 서사",jo(T[0].n,"과/와")+" "+B[0].n+" 사이, "+tr(0)+" 마음이 머무는 자리","첫 숨엔 "+T[0].n+", 마지막 온기엔 "+B[0].n+" — "+name+"의 이야기",jo(name,"을/를")+" 위한 단 하나의 시그니처 향",M[0].n+"의 결 위로 "+jo(vn(0),"이/가")+" 번지는 시간"]);
- // flacon
- var shape="round";
- if(sel.some(function(t){return["강인한","도도한","차가운","대담한","고독한"].indexOf(t)>=0}))shape="sharp";
- else if(sel.some(function(t){return["우아한","몽환적인","신비로운","섬세한","고요한"].indexOf(t)>=0}))shape="slim";
- if(shape==="sharp"&&Math.random()<.5)shape="cube";else if(shape==="slim"&&Math.random()<.5)shape="tall";else if(shape==="round"&&Math.random()<.3)shape="tall";
- var sd={round:"부드러운 곡선 실루엣",sharp:"각진 면이 살아 있는 직선 실루엣",slim:"가늘고 길게 뻗은 우아한 실루엣",cube:"묵직하게 각진 정육면체 실루엣",tall:"곧게 뻗은 원통형 실루엣"}[shape];
- var fin=c.l<.3?"스모키 글래스":(c.s<.2&&c.l>.8?"반투명 프로스티드 글래스":"은은하게 물든 "+cname(c)+" 틴트 글래스");
- $("fd").textContent=flaconText(name,fin,sd,c,tr(1));
- bottle2(shape,acc,tname,c);
- // tags
- var tg=$("tags");tg.textContent="";
- tagList(T,M,B,c).forEach(function(x){tg.appendChild(el("span","#"+x))});
- // layers
- var ly=$("layers");ly.textContent="";
- function add(l,ps,reason){
-  var w=el("div","","ly"),hd=el("div","","lh");
-  hd.appendChild(el("span",LN[l],"ln"));
-  hd.appendChild(el("span",ps.map(function(p){return p.n}).join(" · "),"lv"));
-  var p=el("p","","lr");p.appendChild(el("b","[선정 이유] "));p.appendChild(document.createTextNode(reason));
-  w.appendChild(hd);w.appendChild(p);ly.appendChild(w);
- }
- add(1,T,rTop(name,T,vn(0)));
- add(2,M,rMid(name,M,vn(1)));
- add(3,B,rBase(name,B,vn(2)));
- $("result").style.display="block";
- $("save").style.display=canDl?"block":"none";
- $("msg").textContent="";
- $("pcard").scrollIntoView({behavior:"smooth",block:"start"});
-}
+/* ---------- 3D bottle (three.js) ---------- */
+const B3={r:null,sc:null,cam:null,g:null,lab:null,labC:null,key:"",txt:"",host:null,ro:null,raf:0,rot:.45,vel:0,drag:null,ok:null};
+function b3ok(){if(B3.ok!==null)return B3.ok;try{const c=document.createElement("canvas");B3.ok=!!(window.THREE&&(c.getContext("webgl2")||c.getContext("webgl")))}catch(e){B3.ok=false}return B3.ok}
+function envScene(){const T=THREE,s=new T.Scene();s.add(new T.Mesh(new T.SphereGeometry(20,32,16),new T.MeshBasicMaterial({color:0x2a2024,side:T.BackSide})));
+ const L=(w,h,x,y,z,i)=>{const m=new T.Mesh(new T.PlaneGeometry(w,h),new T.MeshBasicMaterial({color:new T.Color(i,i,i),side:T.DoubleSide}));m.position.set(x,y,z);m.lookAt(0,0,0);s.add(m)};
+ L(8,2.5,0,9,3,7);L(2.5,9,-8,2,4,4);L(2,9,8,1,2,5);L(5,5,2,3,-9,2);L(10,1,0,-6,6,1.2);return s}
+function b3init(){if(B3.r)return true;if(!b3ok())return false;
+ try{const T=THREE,r=new T.WebGLRenderer({antialias:true,alpha:true,preserveDrawingBuffer:true});
+  r.setPixelRatio(Math.min(2,window.devicePixelRatio||1));r.outputEncoding=T.sRGBEncoding;r.toneMapping=T.ACESFilmicToneMapping;r.toneMappingExposure=1.1;r.localClippingEnabled=true;
+  const sc=new T.Scene(),pm=new T.PMREMGenerator(r);sc.environment=pm.fromScene(envScene(),.04).texture;pm.dispose();
+  const cam=new T.PerspectiveCamera(28,1,.1,50);cam.position.set(0,1.55,6.6);cam.lookAt(0,1.08,0);
+  const k=new T.DirectionalLight(0xffffff,1.4);k.position.set(3,6,4);sc.add(k);const rm=new T.DirectionalLight(0xfff1e0,1);rm.position.set(-4,3,-4);sc.add(rm);
+  const sh=document.createElement("canvas");sh.width=sh.height=128;const x=sh.getContext("2d"),gr=x.createRadialGradient(64,64,4,64,64,64);gr.addColorStop(0,"rgba(0,0,0,.75)");gr.addColorStop(1,"rgba(0,0,0,0)");x.fillStyle=gr;x.fillRect(0,0,128,128);
+  const sp=new T.Mesh(new T.PlaneGeometry(3.2,1.6),new T.MeshBasicMaterial({map:new T.CanvasTexture(sh),transparent:true,depthWrite:false}));sp.rotation.x=-Math.PI/2;sp.position.y=.002;sc.add(sp);
+  const bd=document.createElement("canvas");bd.width=64;bd.height=512;const bt=new T.CanvasTexture(bd);bt.encoding=T.sRGBEncoding;
+  const bm=new T.Mesh(new T.PlaneGeometry(16,10),new T.MeshBasicMaterial({map:bt,toneMapped:false}));bm.position.set(0,1.6,-3.2);sc.add(bm);
+  const fl=new T.Mesh(new T.PlaneGeometry(16,8),new T.MeshBasicMaterial({map:bt,toneMapped:false}));fl.rotation.x=-Math.PI/2;fl.position.set(0,-.01,1);sc.add(fl);B3.bd=bd;B3.bt=bt;
+  const el=r.domElement;
+  el.addEventListener("pointerdown",e=>{B3.drag={x:e.clientX,t:performance.now()};B3.vel=0;try{el.setPointerCapture(e.pointerId)}catch(_){}});
+  el.addEventListener("pointermove",e=>{if(!B3.drag)return;const dx=e.clientX-B3.drag.x;B3.drag.x=e.clientX;B3.rot+=dx*.012;B3.vel=dx*.012});
+  const up=()=>{B3.drag=null};el.addEventListener("pointerup",up);el.addEventListener("pointercancel",up);
+  Object.assign(B3,{r,sc,cam});return true}catch(e){B3.ok=false;return false}}
+function b3size(){if(!B3.host)return;const w=B3.host.clientWidth||300,h=Math.round(Math.min(400,Math.max(260,w*1.1)));B3.r.setSize(w,h);B3.cam.aspect=w/h;B3.cam.updateProjectionMatrix()}
+function b3mount(host){if(!b3init())return false;B3.host=host;host.appendChild(B3.r.domElement);b3size();
+ B3.ro=new ResizeObserver(b3size);B3.ro.observe(host);cancelAnimationFrame(B3.raf);
+ const still=matchMedia("(prefers-reduced-motion:reduce)").matches,loop=()=>{if(!B3.drag){B3.vel*=.94;B3.rot+=B3.vel+(still?0:.0045)}if(B3.g)B3.g.rotation.y=B3.rot;B3.r.render(B3.sc,B3.cam);B3.raf=requestAnimationFrame(loop)};loop();return true}
+function b3unmount(){cancelAnimationFrame(B3.raf);B3.raf=0;if(B3.ro){B3.ro.disconnect();B3.ro=null}if(B3.r&&B3.r.domElement.parentNode)B3.r.domElement.remove();B3.host=null}
+function wrapLines(x,t,max,fs){const w=String(t).toUpperCase().split(/\s+/).filter(Boolean),o=[];let cur="";x.font="700 "+fs+"px Cinzel, Georgia, serif";
+ w.forEach(v=>{const tt=cur?cur+" "+v:v;if(x.measureText(tt).width<=max||!cur)cur=tt;else{o.push(cur);cur=v}});if(cur)o.push(cur);return o}
+function drawLabel(){const c=B3.labC,x=c.getContext("2d"),W=c.width,H=c.height;x.clearRect(0,0,W,H);x.fillStyle="#f4efe6";x.fillRect(0,0,W,H);
+ x.strokeStyle="#2a2326";x.lineWidth=4;x.strokeRect(16,16,W-32,H-32);x.lineWidth=1.5;x.strokeRect(28,28,W-56,H-56);
+ let fs=64,L;do{L=wrapLines(x,B3.txt,W-110,fs);fs-=4}while((L.length>3||L.some(l=>x.measureText(l).width>W-90))&&fs>24);fs+=4;
+ x.fillStyle="#2a2326";x.textAlign="center";x.textBaseline="middle";x.font="700 "+fs+"px Cinzel, Georgia, serif";L=L.slice(0,3);
+ L.forEach((l,i)=>x.fillText(l,W/2,H/2-14+(i-(L.length-1)/2)*fs*1.08));x.font="20px Cinzel, Georgia, serif";x.fillStyle="#7a6f74";x.fillText("EAU  DE  PARFUM",W/2,H-58);
+ if(B3.lab)B3.lab.needsUpdate=true}
+function b3dispose(o){o.traverse(m=>{if(m.geometry)m.geometry.dispose();if(m.material){[].concat(m.material).forEach(t=>t.dispose())}})}
+const METAL={gold:[0xc89a3e,.24],plat:[0xdfe3e8,.18],onyx:[0x1c191b,.32]};
+function b3set(shape,cap,txt,liq){const T=THREE,key=shape+"|"+cap+"|"+liq;
+ if(txt!==B3.txt){B3.txt=txt;if(B3.labC)drawLabel()}
+ if(key===B3.key)return;B3.key=key;if(B3.g){B3.sc.remove(B3.g);b3dispose(B3.g)}
+ const c=S.c,hs=c.h/360,st=c.s<.15?.06:Math.min(.5,Math.max(.25,c.s)),g=new T.Group(),acc=new T.Color().setHSL(hs,st,.62);
+ {const x=B3.bd.getContext("2d"),gr=x.createLinearGradient(0,0,0,512);gr.addColorStop(0,"hsl("+c.h+","+st*60+"%,9%)");gr.addColorStop(.55,"hsl("+c.h+","+st*55+"%,24%)");gr.addColorStop(.62,"hsl("+c.h+","+st*50+"%,17%)");gr.addColorStop(1,"hsl("+c.h+","+st*50+"%,6%)");x.fillStyle=gr;x.fillRect(0,0,64,512);B3.bt.needsUpdate=true}
+ const glass=new T.MeshPhysicalMaterial({color:0xffffff,metalness:0,roughness:.03,transmission:1,thickness:.35,ior:1.5,clearcoat:1,clearcoatRoughness:.03,envMapIntensity:1.6});
+ const fill=new T.Plane(new T.Vector3(0,-1,0),0),lc=new T.Color(liq),hl={};lc.getHSL(hl);lc.setHSL(hl.h,Math.min(1,hl.s*1.25+.08),Math.min(.52,hl.l*.85));
+ const liqM=new T.MeshPhysicalMaterial({color:lc,roughness:.15,metalness:0,clearcoat:.6,emissive:lc.clone().multiplyScalar(.06),clippingPlanes:[fill],side:T.DoubleSide});
+ const [mc,mr]=METAL[cap],metal=new T.MeshStandardMaterial({color:mc,metalness:1,roughness:mr,envMapIntensity:1.4}),collar=new T.MeshStandardMaterial({color:acc,metalness:.6,roughness:.3});
+ if(!B3.labC){B3.labC=document.createElement("canvas");B3.labC.width=512;B3.labC.height=320;B3.lab=new T.CanvasTexture(B3.labC);B3.lab.encoding=T.sRGBEncoding;B3.lab.anisotropy=4;drawLabel();
+  if(document.fonts)document.fonts.load("700 60px Cinzel").then(drawLabel).catch(()=>{})}
+ const labM=new T.MeshStandardMaterial({map:B3.lab,roughness:.75,metalness:0});
+ const P={round:[[0,0],[.6,0],[.8,.1],[.9,.42],[.86,.82],[.66,1.1],[.32,1.26],[.22,1.32],[.22,1.44]],
+  slim:[[0,0],[.44,0],[.5,.04],[.52,.14],[.52,1.56],[.48,1.68],[.3,1.76],[.18,1.8],[.18,1.9]],
+  tall:[[0,0],[.4,0],[.46,.05],[.47,.16],[.47,1.5],[.44,1.62],[.32,1.69],[.18,1.72],[.18,1.82]]}[shape];
+ let top,fillY;
+ if(P){const v=P.map(([a,b])=>new T.Vector2(a,b)),pts=shape==="round"?new T.SplineCurve(v).getPoints(80):v;
+  g.add(new T.Mesh(new T.LatheGeometry(pts,96),glass));
+  const rAt=y=>{for(let i=1;i<pts.length;i++){const a=pts[i-1],b=pts[i];if((a.y-y)*(b.y-y)<=0&&a.y!==b.y)return a.x+(b.x-a.x)*(y-a.y)/(b.y-a.y)}return pts[1].x};
+  const ins=pts.map(p=>new T.Vector2(Math.max(0,p.x-.06),Math.max(.06,p.y)));ins[0].x=0;
+  g.add(new T.Mesh(new T.LatheGeometry(ins,96),liqM));top=pts[pts.length-1].y;fillY=top*(shape==="round"?.5:.62);
+  const sr=Math.max(.05,rAt(fillY)-.06),disc=new T.Mesh(new T.CircleGeometry(sr,64),liqM.clone());disc.material.clippingPlanes=[];disc.rotation.x=-Math.PI/2;disc.position.y=fillY;g.add(disc);
+  const ly=shape==="round"?.58:top*.42,lh=shape==="round"?.36:.46,lr=rAt(ly)+.012,th=Math.min(2.2,lh*1.6/lr);
+  const lab=new T.Mesh(new T.CylinderGeometry(lr,lr,lh,48,1,true,-th/2,th),labM);lab.position.y=ly;g.add(lab)}
+ else{const D={sharp:[1.2,1.5,.6,.05],cube:[1.3,1.25,1,.12]}[shape],[w,h,d,rr]=D;
+  const box=(w,h,d,r)=>{const s=new T.Shape(),x=-w/2,y=0;s.moveTo(x+r,y);s.lineTo(x+w-r,y);s.quadraticCurveTo(x+w,y,x+w,y+r);s.lineTo(x+w,y+h-r);s.quadraticCurveTo(x+w,y+h,x+w-r,y+h);s.lineTo(x+r,y+h);s.quadraticCurveTo(x,y+h,x,y+h-r);s.lineTo(x,y+r);s.quadraticCurveTo(x,y,x+r,y);
+   const ge=new T.ExtrudeGeometry(s,{depth:d,bevelEnabled:true,bevelThickness:.04,bevelSize:.04,bevelSegments:4,curveSegments:12});ge.translate(0,.04,-d/2);return ge};
+  g.add(new T.Mesh(box(w,h,d,rr),glass));g.add(new T.Mesh(box(w-.16,h-.16,d-.16,Math.max(.02,rr-.06)).translate(0,.04,0),liqM));
+  fillY=h*.6;const sf=new T.Mesh(new T.PlaneGeometry(w-.14,d-.1),liqM.clone());sf.material.clippingPlanes=[];sf.rotation.x=-Math.PI/2;sf.position.y=fillY;g.add(sf);
+  const nk=new T.Mesh(new T.CylinderGeometry(.2,.24,.16,40),glass);nk.position.y=h+.16;g.add(nk);top=h+.24;
+  const lab=new T.Mesh(new T.PlaneGeometry(w*.62,w*.62/1.6),labM);lab.position.set(0,h*.45,d/2+.045);g.add(lab)}
+ fill.constant=fillY;
+ const add=(geo,m,y)=>{const o=new T.Mesh(geo,m);o.position.y=y;g.add(o);return o};
+ if(shape==="round"){add(new T.CylinderGeometry(.27,.27,.1,48),collar,top+.04);add(new T.SphereGeometry(.32,48,32),metal,top+.38)}
+ else if(shape==="sharp")add(new T.BoxGeometry(.44,.62,.44),metal,top+.3);
+ else if(shape==="cube")add(new T.BoxGeometry(.64,.56,.64),metal,top+.27);
+ else if(shape==="slim")add(new T.CylinderGeometry(.24,.24,.6,48),metal,top+.29);
+ else{add(new T.CylinderGeometry(.25,.25,.07,48),collar,top+.03);add(new T.CylinderGeometry(.22,.22,.52,48),metal,top+.32)}
+ const bb=new T.Box3().setFromObject(g),H=bb.max.y-bb.min.y,s=2.25/H;g.scale.setScalar(s);fill.constant=fillY*s;
+ B3.g=g;B3.sc.add(g)}
+function b3snap(){if(!B3.r||!B3.g)return null;const sz=new THREE.Vector2();B3.r.getSize(sz);const r0=B3.g.rotation.y;
+ B3.r.setSize(300,380);B3.cam.aspect=300/380;B3.cam.fov=21;B3.cam.updateProjectionMatrix();B3.g.rotation.y=.35;B3.r.render(B3.sc,B3.cam);
+ const u=B3.r.domElement.toDataURL("image/png");B3.cam.fov=28;B3.r.setSize(sz.x,sz.y);B3.cam.aspect=sz.x/sz.y;B3.cam.updateProjectionMatrix();B3.g.rotation.y=r0;return u}
 
-async function saveImg(){
- var msg=$("msg");
- try{
-  var dl=null;
-  if(!standalone){dl=await claude.use("downloads");if(!dl){msg.textContent="이 화면에서는 저장을 지원하지 않아요. 카드를 스크린샷으로 저장해 주세요.";return}}
-  msg.textContent="이미지 만드는 중…";
-  var cv=await html2canvas($("pcard"),{scale:2,backgroundColor:null,useCORS:false});
-  var blob=await new Promise(function(r){cv.toBlob(r,"image/png")});
-  var nm=($("nm").value.trim()||"perfume").replace(/[\s\/\\'"]/g,"_");
-  var fn="perfume_"+nm+".png";
-  if(standalone){var u=URL.createObjectURL(blob),a=document.createElement("a");a.href=u;a.download=fn;document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(u)},4000)}
-  else{await dl.save({filename:fn,data:blob})}
-  msg.textContent="저장했어요!";
- }catch(e){
-  msg.textContent=(e&&e.code==="declined")?"저장을 취소했어요.":"저장하지 못했어요. 카드를 스크린샷으로 저장해 주세요.";
- }
-}
+/* ---------- step 4: result ---------- */
+function scores(){const T=total(),fits=N.map(fit).sort((a,b)=>b-a),best=(fits[0]+fits[1]+fits[2])/3||1;
+ const avg=N.reduce((a,n)=>a+fit(n)*(S.drops[n.n]||0),0)/T,sync=Math.round(Math.min(100,avg/best*100));
+ const r=[1,2,3].map(l=>lsum(l)/T),dev=[1,2,3].reduce((a,l)=>{const[x,y]=IDEAL[l],v=r[l-1];return a+(v<x?x-v:v>y?v-y:0)},0),bal=Math.round(100*clamp(1-dev/.8));
+ const k=Object.keys(S.drops).length,cx=k<3?60:k<=8?100:85,tot=.55*sync+.3*bal+.15*cx,g=tot>=86?"S":tot>=72?"A":tot>=58?"B":"C";return{sync,bal,g,r,k,T}}
+function tip(r){if(r[0]>.4)return"탑 노트 비중이 높아 첫인상은 화려하지만 금방 날아가요. 베이스를 한두 방울 더해 보세요.";
+ if(r[2]<.25)return"베이스가 가벼워 잔향이 짧아요. 우디나 머스크 계열을 더하면 오래 남아요.";
+ if(r[2]>.55)return"베이스가 무거워 첫인상이 묵직해요. 탑 노트로 숨구멍을 열어 주면 더 좋아요.";
+ if(r[1]<.25)return"미들 노트가 얇아 향의 중심이 약해요. 꽃이나 차 계열을 더해 보세요.";
+ return"탑·미들·베이스 균형이 안정적이에요. 이대로 시그니처가 될 만해요."}
+function why(l,ns,v,name){const a=ns[0],r=ns.slice(1).map(n=>n.n).join(", ");
+ if(l===1)return jo(name,"을/를")+" 처음 마주한 순간, "+jo(a.n,"이/가")+" 먼저 숨을 엽니다. "+a.d+". "+(r?jo(r,"이/가")+" 그 위로 가볍게 겹쳐 "+jo(v,"을/를")+" 드러냅니다.":"단 하나의 향으로 "+jo(v,"을/를")+" 또렷하게 새깁니다.");
+ if(l===2)return"향이 자리를 잡으면 "+jo(a.n,"이/가")+" 중심에 섭니다. "+a.d+". "+(r?jo(r,"과/와")+" 함께 "+name+"의 "+jo(v,"을/를")+" 천천히 열어 보입니다.":name+"의 "+jo(v,"을/를")+" 한 가지 결로 깊게 그려 냅니다.");
+ return"마지막까지 남는 잔향은 "+a.n+". "+a.d+". "+(r?jo(r,"이/가")+" 체온과 섞여 "+v+"의 여운을 오래 붙잡아 둡니다.":"오직 이 한 가지로 "+v+"의 여운을 끝까지 지켜 냅니다.")}
+function result(){const snap=b3snap(),name=nm(),tn=tnm(),sc=scores(),c=S.c,T=used(1),M=used(2),B=used(3),liq=mixColor(n=>S.drops[n.n]||0),p=$("pcard");
+ const warm=c.s>=.3&&c.h>=25&&c.h<75,fin=c.l<.3?"스모키 글래스":(c.s<.2&&c.l>.8?"반투명 프로스티드 글래스":cname(c)+" 틴트 글래스"),sd={round:"부드러운 곡선",sharp:"각진 직선",cube:"묵직한 정육면체",slim:"가늘고 긴 곡선",tall:"곧은 원통"}[S.shape];
+ const vd={S:"한 번 맡으면 "+jo(name,"이/가")+" 바로 떠오르는 향이에요.",A:name+"의 결을 잘 잡아냈어요. 조금만 다듬으면 완벽해요.",B:name+"의 한 면을 담았어요. 추천 향료도 시험해 보세요.",C:"실험적인 조합이에요. "+name+"의 숨겨진 얼굴일지도 몰라요."}[sc.g];
+ p.innerHTML='<p class="eyebrow cz">'+esc(pick(EB))+'</p><div class="tag cz">NO. '+hash(tn+S.hex)+" · "+esc(tn.toUpperCase())+'</div><h2 class="ttl cz">'+esc(S.pname||autoName())+"</h2>"
+ +'<p class="csub">'+esc(T[0].n+"에서 "+B[0].n+"까지, "+tr(0)+" "+jo(name,"을/를")+" 위한 단 하나의 향")+"</p>"
+ +'<div class="score"><div><b>'+sc.sync+'%</b><small>캐릭터 싱크로</small></div><div><b>'+sc.bal+'</b><small>밸런스</small></div><div class="g"><b>'+sc.g+'</b><small>조향 등급</small></div></div>'
+ +'<div class="flacon"><div class="bt">'+(snap?'<img alt="향수병" src="'+snap+'">':bottleSVG(S.shape,S.cap,S.pname||tn,liq,100))+"</div><div><h4>Flacon Design (보틀 디자인)</h4><p>"
+ +esc(jo(fin,"으로/로")+" "+sd+" 실루엣을 빚고 "+CAPS[S.cap][0]+" 캡을 얹었습니다. "+name+"의 "+tr(1)+" 분위기가 병 안에서 "+(warm?"따뜻하게":"은은하게")+" 비칩니다.")+"</p></div></div>"
+ +'<div class="tags">'+[(S.sel.length?TE[S.sel[0]]:"Signature")+"_"+B[0].e.split("_").pop(),(CEN[cname(c)]||"Signature")+"_"+M[0].e.split("_").pop(),T[0].e,pick(XT)].map(x=>"<span>#"+esc(x)+"</span>").join("")+"</div>"
+ +[[1,T],[2,M],[3,B]].map(([l,ns],i)=>'<div class="ly"><div class="lh"><span class="ln cz">'+LN[l]+" · "+Math.round(sc.r[l-1]*100)+'%</span><span class="lv">'+esc(ns.map(n=>n.n+" "+S.drops[n.n]).join(" · "))+'</span></div><p class="lr"><b>[선정 이유] </b>'+esc(why(l,ns,vn(i),name))+"</p></div>").join("")
+ +'<div class="verdict"><b>조향사 노트 · '+sc.g+"</b><br>"+esc(vd)+" "+esc(tip(sc.r))+'</div><p class="foot">'+sc.T+"방울 · 향료 "+sc.k+"종 · "+esc(new Date().toLocaleDateString("ko-KR"))+"</p>";
+ $("msg").textContent=""}
 
-buildForm();setUi("#c0527a");
-$("go").onclick=function(){run(0.6)};
-$("again").onclick=function(){run(2.5)};
-$("save").onclick=saveImg;
-var standalone=(typeof claude==="undefined"||!claude||typeof claude.use!=="function");
-if(standalone){canDl=true}else{try{claude.use("downloads").then(function(d){canDl=!!d;if($("result").style.display==="block"&&canDl)$("save").style.display="block"}).catch(function(){})}catch(e){}}
+async function save(){const msg=$("msg");if(!window.html2canvas){msg.textContent="이미지 도구를 불러오지 못했어요. 카드를 스크린샷으로 저장해 주세요.";return}
+ try{msg.textContent="이미지 만드는 중…";const cv=await html2canvas($("pcard"),{scale:2,backgroundColor:null});
+  const blob=await new Promise(r=>cv.toBlob(r,"image/png")),fn="perfume_"+(tnm()).replace(/[\s\/\\'"]/g,"_")+".png";
+  if(typeof claude!=="undefined"){const dl=await claude.use("downloads").catch(()=>null);if(!dl){msg.textContent="이 화면에서는 저장을 지원하지 않아요. 스크린샷으로 저장해 주세요.";return}await dl.save({filename:fn,data:blob});msg.textContent="저장했어요!";return}
+  const a=document.createElement("a"),u=URL.createObjectURL(blob);a.href=u;a.download=fn;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),2000);msg.textContent="저장했어요!"}
+ catch(e){msg.textContent=e&&e.code==="declined"?"저장을 취소했어요.":"저장하지 못했어요. 카드를 스크린샷으로 저장해 주세요."}}
+
+function reset(){S.drops={};S.hist=[];S.mix=0;S.mixed=false;S.pname="";S.tab=1;S.max=1;$("tl").value=0;$("info").textContent="향료를 눌러 보세요. 향의 느낌이 여기 나타나요."}
+
+/* ---------- wiring ---------- */
+form();setTheme(S.hex);go(0);
+$("enter").onclick=()=>go(1);
+$("showRec").onchange=shelf;
+$("undo").onclick=()=>{const k=S.hist[S.hist.length-1];if(k)removeDrop(k)};
+$("clear").onclick=()=>{S.drops={};S.hist=[];S.mix=0;S.mixed=false;liquid();shelf()};
+$("toMix").onclick=()=>go(2);
+const hb=$("hold");
+hb.onpointerdown=e=>{e.preventDefault();startHold()};
+["pointerup","pointerleave","pointercancel"].forEach(ev=>{hb.addEventListener(ev,stopHold);window.addEventListener(ev==="pointerleave"?"blur":ev,stopHold)});
+hb.onkeydown=e=>{if((e.key===" "||e.key==="Enter")&&!e.repeat){e.preventDefault();startHold()}};
+hb.onkeyup=stopHold;hb.oncontextmenu=e=>e.preventDefault();
+$("tl").oninput=sniff;
+$("back1").onclick=()=>go(1);
+$("toBottle").onclick=()=>go(3);
+$("pn").oninput=e=>{S.pname=e.target.value.trim();stage()};
+$("back2").onclick=()=>go(2);
+$("finish").onclick=()=>{result();go(4)};
+$("save").onclick=save;
+$("again").onclick=()=>{reset();go(1)};
+$("restart").onclick=()=>{reset();S.max=0;go(0)};
+}
 </script>
 </body>
 </html>
